@@ -1,0 +1,107 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+await mkdir('.qa',{recursive:true})
+const b=await chromium.launch({channel:'chrome'})
+const base=process.argv[2]||'http://127.0.0.1:5180'
+try{
+for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
+ const p=await b.newPage({viewport:{width,height},deviceScaleFactor:width>900?.7:1,hasTouch:width===390})
+ p.setDefaultTimeout(5000)
+ const errors=[]
+ p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
+ p.on('console',m=>{if(m.type()==='error'){console.log(m.text());errors.push(m.text())}})
+ const shot=label=>p.screenshot({path:'.qa/'+width+'-'+label+'.jpg',quality:86})
+ const wait=ms=>p.waitForTimeout(ms)
+ const jump=async id=>{
+  await p.locator(id).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  await wait(1050)
+ }
+ await p.goto(base)
+ await p.waitForSelector('.projectCard',{state:'attached'})
+ const start=Date.now()
+ if(width===1440){
+   for(const time of [0,400,1200,2200]){
+    await wait(Math.max(0,time-(Date.now()-start)))
+    await shot('intro'+time)
+   }
+   await p.mouse.move(220,432)
+   console.log('Idle',await p.evaluate(()=>new Promise(resolve=>{
+     const start=performance.now(),s=new Set()
+     let blink=false
+     function check(){
+      s.add(getComputedStyle(document.querySelector('.drift')).transform)
+      if([...document.querySelectorAll('.lid')].some(e=>new DOMMatrix(getComputedStyle(e).transform).d<.8))blink=true
+      if(performance.now()-start<6000)requestAnimationFrame(check)
+      else resolve([s.size,blink,getComputedStyle(document.querySelector('.pupil')).transform])
+     }check()
+   })))
+   await p.pdf({path:'.qa/Aayush-Singla.pdf',preferCSSPageSize:true})
+ }else await wait(2300)
+ await shot('home')
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ assert.equal(await p.locator('.slot').count(),5)
+ assert.equal(await p.locator('#resume article').filter({hasText:'UDS Trace Analyzer'}).count(),1)
+ assert.equal(await p.locator('#skills li').count(),6)
+ assert.match(await p.locator('#stage-4 a').getAttribute('href'),/UDS-analyzer\/tree\/master$/)
+ if(width<1024){
+   await p.click('header .hamb')
+   await p.click('.menu a[href="#work"]')
+ }else await p.locator('.slot2').click({force:true})
+ await wait(1520)
+ console.log(width,await p.evaluate(()=>[location.hash,scrollY]))
+ assert.equal(new URL(p.url()).hash,width<1024?'#work':'#stage-3')
+ if(width===1440||width===390){
+ for(let i=1;i<=5;i++){
+   await jump('#stage-'+i)
+   await p.waitForSelector('#stage-'+i+' .demo button')
+   await shot('work'+i)
+   await p.locator('#stage-'+i+' .demo button').last().click()
+ }
+ await p.mouse.move(2,2)
+ await jump('#process')
+ await wait(900)
+ await shot('rings')
+ const spark=()=>p.locator('.proc-comet circle').last().getAttribute('transform')
+ const a=await spark()
+ await wait(width===1440?9250:500)
+ assert.notEqual(await spark(),a)
+ for(let i=0;i<5;i++){
+   const ring=p.locator('.proc-hit').nth(i)
+   await ring.focus()
+   await p.locator('#proc-details').waitFor()
+   await ring.press('Enter')
+   await wait(460)
+   assert.equal(await p.locator('#proc-title').textContent(),await ring.locator('.proc-name').textContent())
+   if(i===2)await shot('dialog')
+   await p.keyboard.press('Escape')
+   await p.locator('#proc-details').waitFor({state:'hidden'})
+ }
+ await jump('#skills');await shot('skills')
+ await p.locator('#skills li').filter({hasText:'Automotive diagnostics'}).locator('a').click()
+ await wait(1500)
+ assert.equal(new URL(p.url()).hash,'#stage-4')
+ await p.locator('.pd-flow button').last().click()
+ assert.match(await p.locator('.pd-flow p').textContent(),/out of range/)
+ await jump('#resume');await shot('resume')
+ await jump('#contact');await shot('contact')
+ await p.click('form .pill')
+ assert(await p.locator('input:invalid').count()>0)
+ await p.fill('[name=name]','Sample visitor')
+ await p.fill('[name=email]','sample@example.org')
+ await p.fill('textarea','Website enquiry')
+ await p.locator('.choices button').nth(1).click()
+ await p.evaluate(()=>window.navigation?.addEventListener('navigate',e=>{if(e.destination.url.startsWith('mailto:')&&e.cancelable)e.preventDefault()}))
+ await p.click('form .pill')
+ await p.getByText(/Send the draft/).waitFor()
+ }
+ await p.emulateMedia({reducedMotion:'reduce'})
+ await jump('#home');await shot('quiet')
+ assert(!(await p.locator('html').evaluate(x=>x.classList.contains('lenis'))))
+ await jump('#process')
+ assert.equal(await p.locator('.proc-hit').count(),5)
+ assert.deepEqual(errors,[])
+ console.log(width,'PASS')
+ await p.close()
+}
+}finally{await b.close()}

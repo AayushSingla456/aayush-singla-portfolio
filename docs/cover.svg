@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Aayush Singla — Software Developer at KPIT">
+<defs>
+<radialGradient id="bg" cx="82%" cy="80%" r="80%"><stop stop-color="#fc4711"/><stop offset=".28" stop-color="#a41008"/><stop offset=".68" stop-color="#300305"/><stop offset="1" stop-color="#080203"/></radialGradient>
+<linearGradient id="wire" x2="1" y2="1"><stop stop-color="#ff6920"/><stop offset=".4" stop-color="#ffe6b5"/><stop offset=".73" stop-color="#ffae42"/><stop offset="1" stop-color="#fc3714"/></linearGradient>
+<ellipse id="rib" cx="117" cy="0" rx="63" ry="111" stroke="url(#wire)" stroke-width="1.65" fill="none" transform="rotate(28 117 0)">
+<animateTransform attributeName="transform" type="rotate" values="28 117 0;74 117 0;28 117 0" keySplines=".45 0 .55 1;.45 0 .55 1" calcMode="spline" dur="9s" repeatCount="indefinite"/>
+</ellipse>
+</defs>
+<rect width="1200" height="400" rx="24" fill="url(#bg)"/>
+<g transform="translate(944 200) rotate(-28)"><g transform="scale(1 .8)">
+<animateTransform attributeName="transform" type="scale" values="1 .8;1 .54;1 .8" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
+<use href="#rib" xlink:href="#rib" transform="rotate(0.00)" opacity="0.97"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.00s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(5.29)" opacity="0.97"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.09s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(10.59)" opacity="0.96"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.18s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(15.88)" opacity="0.96"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.26s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(21.18)" opacity="0.95"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.35s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(26.47)" opacity="0.93"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.44s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(31.76)" opacity="0.92"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.53s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(37.06)" opacity="0.90"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.62s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(42.35)" opacity="0.88"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.71s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(47.65)" opacity="0.86"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.79s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(52.94)" opacity="0.83"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.88s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(58.24)" opacity="0.80"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-0.97s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(63.53)" opacity="0.78"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.06s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(68.82)" opacity="0.75"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.15s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(74.12)" opacity="0.72"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.24s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(79.41)" opacity="0.68"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.32s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(84.71)" opacity="0.65"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.41s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(90.00)" opacity="0.62"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.50s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(95.29)" opacity="0.59"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.59s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(100.59)" opacity="0.56"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.68s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(105.88)" opacity="0.52"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.76s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(111.18)" opacity="0.49"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.85s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(116.47)" opacity="0.46"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-1.94s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(121.76)" opacity="0.44"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.03s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(127.06)" opacity="0.41"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.12s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(132.35)" opacity="0.38"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.21s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(137.65)" opacity="0.36"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.29s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(142.94)" opacity="0.34"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.38s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(148.24)" opacity="0.32"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.47s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(153.53)" opacity="0.31"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.56s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(158.82)" opacity="0.29"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.65s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(164.12)" opacity="0.28"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.74s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(169.41)" opacity="0.28"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.82s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(174.71)" opacity="0.27"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-2.91s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(180.00)" opacity="0.27"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.00s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(185.29)" opacity="0.27"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.09s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(190.59)" opacity="0.28"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.18s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(195.88)" opacity="0.28"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.26s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(201.18)" opacity="0.29"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.35s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(206.47)" opacity="0.31"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.44s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(211.76)" opacity="0.32"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.53s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(217.06)" opacity="0.34"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.62s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(222.35)" opacity="0.36"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.71s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(227.65)" opacity="0.38"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.79s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(232.94)" opacity="0.41"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.88s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(238.24)" opacity="0.44"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-3.97s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(243.53)" opacity="0.46"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.06s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(248.82)" opacity="0.49"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.15s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(254.12)" opacity="0.52"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.24s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(259.41)" opacity="0.56"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.32s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(264.71)" opacity="0.59"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.41s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(270.00)" opacity="0.62"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.50s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(275.29)" opacity="0.65"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.59s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(280.59)" opacity="0.68"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.68s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(285.88)" opacity="0.72"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.76s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(291.18)" opacity="0.75"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.85s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(296.47)" opacity="0.78"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-4.94s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(301.76)" opacity="0.80"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.03s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(307.06)" opacity="0.83"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.12s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(312.35)" opacity="0.86"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.21s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(317.65)" opacity="0.88"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.29s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(322.94)" opacity="0.90"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.38s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(328.24)" opacity="0.92"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.47s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(333.53)" opacity="0.93"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.56s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(338.82)" opacity="0.95"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.65s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(344.12)" opacity="0.96"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.74s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(349.41)" opacity="0.96"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.82s" repeatCount="indefinite"/></use>
+<use href="#rib" xlink:href="#rib" transform="rotate(354.71)" opacity="0.97"><animate attributeName="opacity" values=".26;1;.26" dur="6s" begin="-5.91s" repeatCount="indefinite"/></use>
+</g></g></g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#fff">
+<path transform="translate(68 60)" d="M0 35 19 1h10L10 35zm15 0L34 1h10L25 35zm15 0 10-18h10L40 35zm15 0 7-13 7 13z"/>
+<text x="62" y="220" font-size="95" letter-spacing="-5" font-weight="700">Aayush Singla</text>
+<text x="68" y="275" font-size="32" fill="#ffddcc">Software Developer at KPIT</text>
+<path d="M68 333H628" stroke="#ffc499" stroke-opacity=".35"/>
+<circle cx="68" cy="333" r="4" fill="#ffb300"><animate attributeName="cx" values="68;628;68" dur="9s" repeatCount="indefinite"/></circle>
+</g></svg>
