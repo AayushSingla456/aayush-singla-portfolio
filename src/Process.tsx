@@ -265,10 +265,10 @@ export default function Process({ reduced }: { reduced: boolean }) {
       <svg className="proc-map" aria-hidden="true" width="100%" height="100%" fill="none">
         <defs>
           <linearGradient id="proc-fire" x2={vertical ? '0%' : '100%'} y2={vertical ? '100%' : '0%'}>
-            <stop stopColor="var(--blue)" />
-            <stop offset=".42" stopColor="var(--ice)" />
-            <stop offset=".69" stopColor="#d2e6ff" />
-            <stop offset="1" stopColor="var(--blue)" stopOpacity="0" />
+            <stop stopColor="var(--copper)" />
+            <stop offset=".42" stopColor="var(--sand)" />
+            <stop offset=".69" stopColor="#f5debf" />
+            <stop offset="1" stopColor="var(--copper)" stopOpacity="0" />
           </linearGradient>
           <path className="proc-route" d={route} />
         </defs>
@@ -289,7 +289,7 @@ export default function Process({ reduced }: { reduced: boolean }) {
         ))}
         <g className="proc-comet">
           {Array.from({ length: 11 }, (_, i) => (
-            <circle key={i} r={1 + i * 0.4} fill={i === 10 ? 'white' : 'var(--ice)'} opacity={(i + 1) / 11} />
+            <circle key={i} r={1 + i * 0.4} fill={i === 10 ? 'white' : 'var(--sand)'} opacity={(i + 1) / 11} />
           ))}
         </g>
       </svg>

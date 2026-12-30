@@ -1,7 +1,6 @@
-import Sculpture from './Sculpture'
 import {memo,useRef} from 'react'
 import {animated,useSpring} from '@react-spring/web'
-import {gsap, useGSAP, SplitText} from './motion/gsap'
+import {gsap, useGSAP} from './motion/gsap'
 import {projects} from './content'
 
 export const Arrow=({down=false}:{down?:boolean})=><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" style={{rotate:down?'135deg':'0deg'}}><path d="M5 19 19 5M5 5h14v14"/></svg>
@@ -68,32 +67,18 @@ export default function Hero({reduced}:{reduced:boolean}){
  useGSAP(()=>{
   if(reduced)return
   const root=hero.current!
-  const splits=gsap.utils.toArray<HTMLElement>('.name').map((el,i)=>SplitText.create(el,{type:'chars',aria:'auto',onSplit:self=>gsap.from(self.chars,{yPercent:110,rotation:7,transformOrigin:'bottom left',duration:.62,stagger:.022,ease:'text',delay:i?.32:.12})}))
-  gsap.from('.heroFoot > *',{opacity:0,y:16,duration:.62,delay:.52,stagger:.08,ease:'glide'})
-  const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:root,start:'top top',end:'bottom top',scrub:.6}})
-  tl.to('.heading',{y:-60,duration:1},0).to('.surname',{y:-40,opacity:0,duration:1},0)
-  .to('.sculpture',{yPercent:19,opacity:0,duration:.68},.32)
-  const artists=[...root.querySelectorAll<HTMLElement>('.headingInner')]
-  const ease=artists.map(el=>['x','y'].map(key=>gsap.quickTo(el,key,{duration:.62,ease:'power3.out'})))
-  const pointer=(e:PointerEvent)=>{
-   if(innerWidth<768||e.pointerType!=='mouse')return
-   const x=e.clientX/innerWidth*2-1,y=e.clientY/innerHeight*2-1
-   artists.forEach((el,i)=>{
-    const depth=-6
-    ease[i][0](x*depth);ease[i][1](y*depth*.55)
-   })
-  }
-  root.addEventListener('pointermove',pointer)
-  return ()=>{root.removeEventListener('pointermove',pointer);splits.forEach(s=>s.revert())}
+  gsap.timeline({defaults:{duration:1,ease:'power3.out'}})
+   .from('.role',{opacity:0,y:14},0)
+   .from('.name',{opacity:0,y:46,rotationX:-22,transformPerspective:800,stagger:.14},.06)
+   .from('.intro,.explore',{opacity:0,y:22,stagger:.1},.36)
+  gsap.to('.heading',{yPercent:-36,scale:.9,opacity:0,ease:'none',scrollTrigger:{trigger:root,start:'top top',end:'75% top',scrub:.3}})
  },{scope:hero,dependencies:[reduced],revertOnUpdate:true})
  return <><section id="home" data-ground="0" ref={hero}>
-  <div className="heading"><div className="headingInner">
-   <p className="role">Software Developer <span>at KPIT</span></p>
+  <div className="heading">
+   <p className="role">Freelance full-stack developer</p>
    <h1><span className="name">Aayush</span> <span className="name surname">Singla</span></h1>
-  </div></div>
-  <Sculpture reduced={reduced}/>
-  <div className="heroFoot"><p>I build interactive websites, <br/>web apps and APIs.</p>
-    <a href="#work" className="see">Selected work <Arrow down/>{[0,1,2,3].map(i=><i key={i}/>)}</a>
+   <p className="intro">I build websites that help customers find you, book a visit or place an order, with tools to manage it all in one place.</p>
+   <a href="#work" className="explore pill"><span>View projects</span><Arrow down/></a>
   </div>
  </section>
  <div id="work"><h2 data-rise>Selected work</h2>

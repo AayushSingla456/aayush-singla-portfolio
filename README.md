@@ -38,8 +38,8 @@ Run `npm test` with the dev server running and Google Chrome installed. To check
 
 ## Motion
 
-The background uses one full-screen triangle. GSAP drives its animation clock, Lenis and the section reveals. React Spring blends chapter weights and drives controls. Each section has a numeric `data-ground` from 0 to 6. Reduced motion follows the OS preference, including changes while the page is open.
+Silent landscape films crossfade as you scroll. GSAP drives Lenis and the section reveals. React Spring drives interactive controls. Reduced motion follows the OS preference, including changes while the page is open.
 
-The README cover uses animated SVG. Click it to open the full WebGL experience. The diagnostic demo uses a fictional exchange.
+The README cover uses animated SVG. Click it to open the portfolio. The diagnostic demo uses a fictional exchange.
 
 </details>

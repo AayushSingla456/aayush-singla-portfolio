@@ -8,14 +8,14 @@ type Scene = { active: boolean; reduced: boolean }
 const range = (length: number) => Array.from({ length }, (_, i) => i)
 
 const tiles = [
-  <svg aria-hidden="true" viewBox="0 0 120 90"><path fill="#efd2a5" d="M0 0h120v90H0z"/><circle cx="80" cy="32" r="17" fill="#d2e6ff"/><path fill="#a65335" d="M0 0h120v10H70a34 34 0 0 0-34 34v46H0z"/><path fill="#75331f" d="M0 0h68a46 46 0 0 0-46 46v44H0z"/><path fill="#d88b59" d="m36 90 84-40v40z"/><path fill="#48281e" d="M45 90V79h17V68h17V57h17V46h24v44z"/></svg>,
+  <svg aria-hidden="true" viewBox="0 0 120 90"><path fill="#efd2a5" d="M0 0h120v90H0z"/><circle cx="80" cy="32" r="17" fill="#f5debf"/><path fill="#a65335" d="M0 0h120v10H70a34 34 0 0 0-34 34v46H0z"/><path fill="#75331f" d="M0 0h68a46 46 0 0 0-46 46v44H0z"/><path fill="#d88b59" d="m36 90 84-40v40z"/><path fill="#48281e" d="M45 90V79h17V68h17V57h17V46h24v44z"/></svg>,
   <span className="pd-type">Aa</span>,
   <span className="pd-palette">{['#243b33','#6e7a62','#f5f3ed','#cfaa7d','#974526'].map(color => <i key={color} style={{background: color}} />)}</span>,
   <svg aria-hidden="true" viewBox="0 0 120 90" stroke="#f5f3ed" fill="none"><path strokeWidth="2" d="M17 12h86v66H17V12m31 0v33H17m63 33V48h23M48 78V59m14-14h18V12"/><path d="M21 17h22v23H21zm64 37h13v19H85zM48 45v14a14 14 0 0 0 14-14M9 6h102M9 84h102" opacity=".6"/>{range(9).map(i => <path key={i} d={`M${18+i*3} 60v16`}/>)}</svg>,
   <span className="pd-brand">Aangan</span>,
   <svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="#71371d">{range(12).map(i => <path key={i} d={`M${5+i*4} 95V60a${55-i*4} ${55-i*4} 0 0 1 ${110-i*8} 0v35`}/>)}</svg>,
   <span className="pd-slats" />,
-  <svg aria-hidden="true" viewBox="0 0 120 90"><circle cx="60" cy="45" r="34" fill="#92caff"/><path d="M0 63 55 38 100 68 120 59V90H0" fill="#91442d"/><path d="m0 73 39-12 26 6 55-30v53H0" fill="#2e3e30"/><path d="M55 90 92 59 65 90" fill="#f6ddaf"/></svg>,
+  <svg aria-hidden="true" viewBox="0 0 120 90"><circle cx="60" cy="45" r="34" fill="#efb87f"/><path d="M0 63 55 38 100 68 120 59V90H0" fill="#91442d"/><path d="m0 73 39-12 26 6 55-30v53H0" fill="#2e3e30"/><path d="M55 90 92 59 65 90" fill="#f6ddaf"/></svg>,
   <svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="#e6d9ae">{range(24).map(i => <ellipse key={i} rx="9" ry="21" cx="60" cy="29" transform={`rotate(${i*15} 60 45)`}/>)}</svg>,
 ]
 
@@ -65,9 +65,9 @@ function Board({ active, reduced }: Scene) {
 }
 
 const fabrics = [
-  ['Clay', '#d2e6ff', '#c6663a', '#62200e'],
+  ['Clay', '#f5debf', '#c6663a', '#62200e'],
   ['Moss', '#d7dda9', '#7c8961', '#253328'],
-  ['Linen', '#d2e6ff', '#d6b88c', '#77513a'],
+  ['Linen', '#f5debf', '#d6b88c', '#77513a'],
 ] as const
 
 function Chair({ active, reduced }: Scene) {
@@ -94,9 +94,9 @@ function Chair({ active, reduced }: Scene) {
         </linearGradient>
         <linearGradient id={id+'wood'} x2="1" y2=".15"><stop stopColor="#421e0d"/><stop offset=".4" stopColor="#cd8350"/><stop offset="1" stopColor="#582610"/></linearGradient>
         <pattern id={id+'weave'} width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h2M2 2h1" stroke="#fff" opacity=".17"/></pattern>
-        <radialGradient id={id+'shade'}><stop stopColor="#050916"/><stop offset="1" stopColor="#050916" stopOpacity="0"/></radialGradient>
+        <radialGradient id={id+'shade'}><stop stopColor="#080808"/><stop offset="1" stopColor="#080808" stopOpacity="0"/></radialGradient>
       </defs>
-      <g className="pd-dust" fill="#d2e6ff">{range(40).map(i => <circle key={i} cx={90+(i*71)%320} cy={24+(i*53)%300} r={.8+i%4*.3} opacity={.25+i%5*.12}/>)}</g>
+      <g className="pd-dust" fill="#f5debf">{range(40).map(i => <circle key={i} cx={90+(i*71)%320} cy={24+(i*53)%300} r={.8+i%4*.3} opacity={.25+i%5*.12}/>)}</g>
       <ellipse cx="250" cy="288" rx="166" ry="22" fill={`url(#${id}shade)`}/>
       <g fill={`url(#${id}wood)`}>
         {[150,194,306,350].map(x => <path key={x} transform={`translate(${x} 227) scale(${x>250?-1:1} 1)`} d={`M-9 0H9L-4 ${x===150||x===350?65:49}h-8Z`}/>)}
@@ -144,7 +144,7 @@ function Mesa({ active, reduced }: Scene) {
   }, [play, reduced])
   return <button className="pd-mesa" type="button" ref={stage} aria-label={reduced?'Change Mesa colors':'Replay Mesa reveal'} onClick={()=>replay(n=>n+1)}>
     <span className="pd-rays"/><span className="pd-flash"/>
-    <span className="pd-word" style={{color:play%2?'#d2e6ff':'white'}}>{[...'MESA'].map(c=><i key={c}>{c}</i>)}</span>
+    <span className="pd-word" style={{color:play%2?'#f5debf':'white'}}>{[...'MESA'].map(c=><i key={c}>{c}</i>)}</span>
     <Replay/>
   </button>
 }
@@ -171,7 +171,7 @@ function Leaf({reduced,active}:Scene){
  useLayoutEffect(()=>{
    if(reduced)return
    const ctx=gsap.context(()=>{
-    gsap.fromTo('.pd-leafShape',{morphSVG:done?sketch:mark,fill:done?'transparent':'#92caff'},{morphSVG:done?mark:sketch,fill:done?'#92caff':'transparent',duration:1.2,ease:'wipe'})
+    gsap.fromTo('.pd-leafShape',{morphSVG:done?sketch:mark,fill:done?'transparent':'#efb87f'},{morphSVG:done?mark:sketch,fill:done?'#efb87f':'transparent',duration:1.2,ease:'wipe'})
     gsap.from('.pd-vein',{drawSVG:0,duration:1,ease:'rule'})
    },ref)
    return ()=>ctx.revert()
@@ -183,7 +183,7 @@ function Leaf({reduced,active}:Scene){
  },[active,reduced])
  return <button ref={ref} className="pd-leaf" onClick={()=>toggle(!done)} aria-label={done?'Show sketch':'Show finished leaf'}>
   <svg aria-hidden="true" viewBox="0 0 200 200" fill="none" strokeWidth="2">
-   <path className="pd-leafShape" d={done?mark:sketch} stroke="#d2e6ff" fill={done?'#92caff':'transparent'}/>
+   <path className="pd-leafShape" d={done?mark:sketch} stroke="#f5debf" fill={done?'#efb87f':'transparent'}/>
    <path className="pd-vein" d="M38 150Q69 93 134 61M64 113L60 82M86 94L127 103" stroke={done?'#611e04':'white'}/>
    <circle className="pd-tip" r="4" fill="white"/>
   </svg><Replay/>

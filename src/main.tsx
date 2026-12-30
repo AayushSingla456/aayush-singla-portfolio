@@ -10,7 +10,7 @@ import {gsap,ScrollTrigger,useGSAP,SplitText} from './motion/gsap'
 import {projects,skills,github,email,linkedin} from './content'
 import Hero,{Arrow,Dots} from './Hero'
 import Process from './Process'
-import Field from './Field'
+import Film from './Film'
 import Demo from './Demos'
 import './style.css'
 import './cinema.css'
@@ -43,9 +43,9 @@ function Header({open,setOpen,reduced}:{open:boolean;setOpen:(x:boolean)=>void;r
    return ()=>{window.removeEventListener('scroll',sync);window.removeEventListener('resize',sync)}
  },[open,setOpen])
  return <><header>
- <a href="#home" aria-label="Aayush Singla home" className="brand"><svg aria-hidden="true" viewBox="0 0 65 36" width="58" fill="currentColor"><path d="M0 35 19 1h10L10 35zm15 0L34 1h10L25 35zm15 0 10-18h10L40 35zm15 0 7-13 7 13z"/></svg><Dots/></a>
+ <a href="#home" aria-label="Aayush Singla home" className="brand"><svg aria-hidden="true" viewBox="0 0 65 36" width="58" fill="currentColor"><path d="M0 35 19 1h10L10 35zm15 0L34 1h10L25 35zm15 0 10-18h10L40 35zm15 0 7-13 7 13z"/></svg></a>
  <Nav/>
- <div className="flex items-center gap-4"><a href="#contact" className="pill"><span>Let’s talk</span><Arrow/></a>
+ <div className="flex items-center gap-4"><Film reduced={reduced}/><a href="#contact" className="pill"><span>Let’s talk</span><Arrow/></a>
  <button ref={button} className="hamb" aria-label="Open navigation" aria-expanded={open} onClick={()=>setOpen(true)}><i/><i/></button></div>
  </header>
  {createPortal(<dialog className="menu" aria-label="Navigation" ref={menu} onCancel={()=>setOpen(false)}>
@@ -95,8 +95,8 @@ function Resume(){
  return <section data-ground="1" id="resume"><div className="inside">
   <div className="resumeTop">
    <div className="bio"><h2 data-rise>Résumé</h2>
-    <p>I’m Aayush, a software developer at KPIT. My work spans customer-facing websites, backend services and automotive tools.</p>
-    <p>In <a href="#stage-3">MESA</a>, I connected diners to the kitchen in real time. In <a href="#stage-4">UDS Trace Analyzer</a>, I turned raw vehicle data into conversations engineers can inspect.</p>
+    <p>I’m a software developer at KPIT. As a freelancer, I build both sides of a business website, from the pages customers see to the tools your team uses to manage it.</p>
+    <p><a href="#stage-2">Vishal Gallery</a> lets showroom staff update their own catalogue. With <a href="#stage-3">MESA</a>, diners can send orders straight to the kitchen and follow their progress.</p>
     <a className="lineLink" href={linkedin}>LinkedIn <Arrow/></a>
    </div>
   </div>
@@ -181,20 +181,10 @@ function App(){
     tl.fromTo(el,{y:48},{y:0,duration:.25,ease:'none'}).to(el,{y:-48,duration:.25,ease:'none'},.75)
    })
    gsap.from('.endName span',{yPercent:i=>i%2?115:75,stagger:.02,ease:'text',duration:.9,scrollTrigger:{trigger:'footer',start:'top 98%',once:true}})
-   const cursor=document.querySelector<HTMLElement>('.cursor')!
-   const x=gsap.quickTo(cursor,'x',{duration:.24,ease:'glide'}),y=gsap.quickTo(cursor,'y',{duration:.24,ease:'glide'})
-   const move=(e:PointerEvent)=>{
-    if(e.pointerType!=='mouse')return
-    x(e.clientX);y(e.clientY)
-    cursor.style.opacity='1'
-    cursor.classList.toggle('over',!!(e.target as Element).closest('a,button,input,textarea'))
-   }
-   const hide=()=>{cursor.style.opacity='0'}
-   window.addEventListener('pointermove',move);document.addEventListener('pointerleave',hide)
-   return ()=>{parts.forEach(s=>s.revert());window.removeEventListener('pointermove',move);document.removeEventListener('pointerleave',hide);hide()}
+   return ()=>{parts.forEach(s=>s.revert())}
  },{dependencies:[reduced],revertOnUpdate:true})
  return <>
- {createPortal(<><Field reduced={reduced}/><div className="grain"/><div className="cursor"/></>,document.body)}
+ {createPortal(<><div className="grain"/></>,document.body)}
  <a className="skip" href="#work">Skip to work</a>
  <Header open={open} setOpen={setOpen} reduced={reduced}/>
  <main><Hero reduced={reduced}/><Work reduced={reduced}/><Process reduced={reduced}/><Skills/><Resume/><Contact reduced={reduced}/></main>
