@@ -18,8 +18,7 @@ header nav{text-shadow:0 2px 8px black}
 .intro{max-width:49ch;margin:auto;font:400 clamp(16px,1.24vw,24px)/1.55 'Inter Variable',sans-serif;text-wrap:balance;letter-spacing:-.014em;color:#eee9e4}
 .explore{margin-top:4svh;min-height:clamp(48px,3.7vw,66px);padding:0 1.65em;font-size:clamp(15px,1.02vw,21px);background:#fff8ed;box-shadow:0 6px 28px #0004}
 .explore:hover svg{translate:0 3px}
-#work{padding:6rem var(--pad);background:#08080845;border-top:1px solid var(--line)}
-#process,#resume,#skills,#contact,.chapter,.chapter:nth-child(even){background:linear-gradient(#06060656,#06060699 45%,#06060669)}
+#process,#resume,#skills,#contact{background:linear-gradient(#06060656,#06060699 45%,#06060669)}
 #skills,#resume,#contact{min-height:94svh;display:grid;align-items:center}
 footer{background:#080808c9}
 @media(max-width:767px){
@@ -34,20 +33,13 @@ footer{background:#080808c9}
  #home h1{font-size:min(22vw,12svh);line-height:.95;margin:2svh auto 3svh}
  .name{display:block}
  .heading{margin-top:1svh}
- .film video[data-clip=eclipse-mobile]{object-position:center 35%}
+ .film video[data-clip=eclipse]{object-position:center 35%}
 }
 @media(max-height:550px){
  #home h1{font-size:min(12vw,15svh)}
  .heading{margin-top:68px}
 }
-.fan{display:flex;position:relative;gap:1.3vw;margin:4rem auto 0;inset:auto;height:auto;padding:0;align-items:stretch}
-.fan .slot{position:relative;inset:auto;rotate:none;translate:none;flex:1;min-width:0;height:22vw;min-height:210px}
-.projectCard{backdrop-filter:none;padding:1.18vw;border-radius:18px}
-.projectCard h2,.slot3 .projectCard h2{font-size:1.78vw}
-.projectCard p{font-size:1vw}
-.figure{height:47%;filter:none}
-#work>h2,.inside h2{font-size:clamp(3rem,6vw,8rem);letter-spacing:-.055em}
-.chapter figure{perspective:1200px}
+.inside h2{font-size:clamp(3rem,6vw,8rem);letter-spacing:-.055em}
 .demo,form{backdrop-filter:none;background:#10100fd9}
 header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--sand);transform-origin:left;transform:scaleX(var(--read,0))}
 #skills li{position:relative}
@@ -67,13 +59,7 @@ header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;
  .resumeGrid span{color:#eeb980;font-variant-numeric:tabular-nums}
 }
 @media(max-width:1023px){
- .fan{overflow:auto hidden;scroll-snap-type:x mandatory;gap:18px;margin:1.8rem calc(-1 * var(--pad)) 0;padding:1.7rem var(--pad);pointer-events:auto}
- .fan .slot{flex:0 0 min(66vw,260px);height:min(80vw,305px);scroll-snap-align:center}
- .projectCard{padding:1.3rem}
- .projectCard h2,.slot3 .projectCard h2{font-size:1.55rem}
- .projectCard p{font-size:14px}
  #resume .inside{gap:3rem}
- #work{padding-block:4rem}
 }
 @media(max-width:767px),(max-aspect-ratio:4/5){
  #resume .inside{grid-template-columns:1fr}

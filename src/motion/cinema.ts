@@ -2,14 +2,12 @@ import {gsap} from './gsap'
 
 export function cinema(){
  gsap.to('header',{'--read':1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}})
- gsap.utils.toArray<HTMLElement>('.chapter').forEach((chapter,i)=>{
-  const demo=chapter.querySelector('.demo')!
-  const direction=i%2?-1:1
-  const flight=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:chapter,start:'top bottom',end:'bottom top',scrub:.42}})
-  flight.fromTo(demo,{rotationY:direction*38,rotationX:9,xPercent:direction*13,scale:.78,opacity:.15},
-    {rotationY:0,rotationX:0,xPercent:0,scale:1,opacity:1,duration:.34,ease:'power2.out'})
-    .to(demo,{rotationY:-direction*20,yPercent:-9,scale:.89,opacity:.35,duration:.29},.71)
-  gsap.from(chapter.querySelectorAll('.story>p,.story>div,figcaption'),{y:24,opacity:0,duration:.76,ease:'power3.out',stagger:.075,scrollTrigger:{trigger:chapter,start:'top 83%',once:true}})
+ gsap.utils.toArray<HTMLElement>('.chapter').forEach(chapter=>{
+  const copy=chapter.querySelector('.credits')!
+  gsap.timeline({scrollTrigger:{trigger:chapter,start:'top 52%',end:'top 15%',scrub:.1}})
+   .fromTo(copy,{autoAlpha:0,y:24},{autoAlpha:1,y:0,ease:'power2.out'})
+  const exit=chapter.nextElementSibling||document.querySelector('#process')!
+  gsap.to(chapter.querySelector('.screen'),{autoAlpha:0,y:-32,ease:'power1.in',scrollTrigger:{trigger:exit,start:'top 77%',end:'top 53%',scrub:.1}})
  })
  gsap.from('.proc-ghost',{scale:.56,letterSpacing:'.16em',scrollTrigger:{trigger:'#process',start:'top bottom',end:'center center',scrub:.6}})
  gsap.from('.layers>g',{y:i=>110-i*40,opacity:0,stagger:.08,duration:1,ease:'power3.out',clearProps:'opacity',scrollTrigger:{trigger:'#skills',start:'top 76%',once:true}})

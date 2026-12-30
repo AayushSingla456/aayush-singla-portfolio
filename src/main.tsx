@@ -11,7 +11,7 @@ import {projects,skills,github,email,linkedin} from './content'
 import Hero,{Arrow,Dots} from './Hero'
 import Process from './Process'
 import Film from './Film'
-import Demo from './Demos'
+import Work from './Work'
 import './style.css'
 import './cinema.css'
 import {cinema} from './motion/cinema'
@@ -51,23 +51,6 @@ function Header({open,setOpen,reduced}:{open:boolean;setOpen:(x:boolean)=>void;r
  {createPortal(<dialog className="menu" aria-label="Navigation" ref={menu} onCancel={()=>setOpen(false)}>
  <button aria-label="Close navigation" className="hamb" onClick={()=>setOpen(false)}><i/><i/></button>
  <Nav menu close={()=>setOpen(false)}/></dialog>,document.body)}</>
-}
-function Work({reduced}:{reduced:boolean}){
- return <div className="projects">{projects.map((p,i)=><section id={'stage-'+(i+1)} key={p.title} className="chapter" data-ground={i+2}>
-  <div className="chapterBody inside">
-   <div className="story">
-    <p className="projectMeta"><span>0{i+1}</span> {p.type}</p>
-    <h2 data-rise>{p.title}</h2>
-    <p>{p.desc}</p>
-    <p className="tools">{p.tools}</p>
-    <div className="flex items-center gap-6 flex-wrap">
-     {p.url&&<a href={p.url} className="pill" target="_blank" rel="noreferrer"><span>Visit website</span><Arrow/></a>}
-     <a className={p.url?'lineLink':'pill'} href={github+'/'+p.repo} target="_blank" rel="noreferrer">View code <Arrow/></a>
-    </div>
-   </div>
-   <figure><Demo index={i} reduced={reduced}/><figcaption>{p.hint}</figcaption></figure>
-  </div>
- </section>)}</div>
 }
 function Skills(){
  const [layer,highlight]=useState(0)
@@ -145,10 +128,10 @@ function App(){
  const [open,setOpen]=useState(false)
  const lenis=useRef<Lenis|null>(null)
  useEffect(()=>{
-   const engine=reduced?null:new Lenis({lerp:.075,wheelMultiplier:.9,smoothWheel:true,syncTouch:false})
+   const engine=reduced?null:new Lenis({lerp:.103,wheelMultiplier:.9,smoothWheel:true,syncTouch:false})
    lenis.current=engine
    const tick=(t:number)=>engine?.raf(t*1000)
-   if(engine){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);engine.on('scroll',ScrollTrigger.update)}
+   if(engine){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(500,33);engine.on('scroll',ScrollTrigger.update)}
    let pending=0
    const follow=(e:MouseEvent)=>{
      const a=(e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
@@ -159,7 +142,7 @@ function App(){
      const move=()=>{
       history.pushState(null,'',a.hash)
       engine?.start()
-      if(engine)engine.scrollTo(target,{duration:1.2,offset:-68})
+      if(engine)engine.scrollTo(target,{duration:1.12,offset:target.matches('.chapter,#work')?0:-68,easing:t=>t*t*(3-2*t)})
       else target.scrollIntoView()
       target.tabIndex=-1
       target.focus({preventScroll:true})
@@ -184,7 +167,6 @@ function App(){
    return ()=>{parts.forEach(s=>s.revert())}
  },{dependencies:[reduced],revertOnUpdate:true})
  return <>
- {createPortal(<><div className="grain"/></>,document.body)}
  <a className="skip" href="#work">Skip to work</a>
  <Header open={open} setOpen={setOpen} reduced={reduced}/>
  <main><Hero reduced={reduced}/><Work reduced={reduced}/><Process reduced={reduced}/><Skills/><Resume/><Contact reduced={reduced}/></main>

@@ -14,11 +14,11 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
  const shot=label=>p.screenshot({path:'.qa/'+width+'-'+label+'.jpg',quality:86})
  const wait=ms=>p.waitForTimeout(ms)
  const jump=async id=>{
-  await p.locator(id).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  await p.locator(id).evaluate(el=>el.scrollIntoView({block:el.classList.contains('chapter')?'start':'center',behavior:'instant'}))
   await wait(1050)
  }
  await p.goto(base)
- await p.waitForSelector('.projectCard',{state:'attached'})
+ await p.waitForSelector('.chapter',{state:'attached'})
  const start=Date.now()
  if(width===1440){
    for(const time of [0,400,1200,2200]){
@@ -40,10 +40,10 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
  await shot('home')
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.equal(await p.locator('#resume button,#resume [download]').count(),0)
- assert.equal(await p.locator('.slot').count(),5)
+ assert.equal(await p.locator('.chapter').count(),5)
  assert.equal(await p.locator('#resume article').filter({hasText:'UDS Trace Analyzer'}).count(),1)
  assert.equal(await p.locator('#skills li').count(),6)
- assert.match(await p.locator('#stage-4 a').getAttribute('href'),/UDS-analyzer\/tree\/master$/)
+ assert.match(await p.locator('#stage-4 a.lineLink').getAttribute('href'),/UDS-analyzer\/tree\/master$/)
  if(width<1024){
    await p.click('header .hamb')
    await p.click('.menu a[href="#work"]')
@@ -51,7 +51,7 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
    await p.click('.explore')
    await wait(1800)
    await shot('index')
-   await p.locator('.slot2').click()
+   await p.locator('#stage-1 .reelIndex a').nth(2).click()
  }
  await wait(1520)
  console.log(width,await p.evaluate(()=>[location.hash,scrollY]))
@@ -59,9 +59,17 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
  if(width===1440||width===390){
  for(let i=1;i<=5;i++){
    await jump('#stage-'+i)
-   await p.waitForSelector('#stage-'+i+' .demo button')
+   const scene=p.locator('#stage-'+i)
+   const expected=['aangan','vishal','mesa','uds','smartwaste'][i-1]
+   await p.waitForFunction(name=>document.querySelector('video.playing')?.dataset.clip===name&&document.querySelector('video.playing').currentTime>0,expected)
    await shot('work'+i)
-   await p.locator('#stage-'+i+' .demo button').last().click()
+   await scene.locator('.watchButton').click()
+   await p.waitForFunction(()=>document.querySelector('.watch video')?.currentTime>0)
+   assert(await p.locator('video.playing').evaluate(v=>v.paused))
+   await p.keyboard.press('Escape')
+   await scene.locator('.more').click()
+   await p.locator('.demo button').last().click()
+   await p.click('.closeProject')
  }
  await p.mouse.move(2,2)
  await jump('#process')
@@ -86,8 +94,10 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
  await p.locator('#skills li').filter({hasText:'Automotive diagnostics'}).locator('a').click()
  await wait(1500)
  assert.equal(new URL(p.url()).hash,'#stage-4')
+ await p.click('#stage-4 .more')
  await p.locator('.pd-flow button').last().click()
  assert.match(await p.locator('.pd-flow p').textContent(),/out of range/)
+ await p.keyboard.press('Escape')
  await jump('#resume');await shot('resume')
  await jump('#contact');await shot('contact')
  await p.click('form .pill')

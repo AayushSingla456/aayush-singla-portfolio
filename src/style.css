@@ -13,7 +13,6 @@ button:active,a:active{scale:.97}
 :disabled{cursor:not-allowed;opacity:.5}
 ::selection{background:var(--sand);color:var(--black)}
 .skip{position:fixed;top:-100px;z-index:100;background:black;padding:12px}.skip:focus{top:10px}
-.grain{position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 header,.resumeTop,.footLinks{display:flex;align-items:center;justify-content:space-between}
 header{position:fixed;top:0;left:0;right:0;height:68px;z-index:30;padding-inline:var(--pad);transition:background-color .25s}
 .scrolled header{background:#080808ed}
@@ -38,40 +37,15 @@ header .pill{min-height:40px;font-size:.9rem;gap:.9rem;padding-inline:1.18rem}
 .menu .hamb{position:absolute;right:var(--pad);top:12px}
 .menu i:first-child{transform:translateY(4px) rotate(45deg)}.menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 body:has(dialog[open]){overflow-y:hidden}
- .fan{position:absolute;inset:0;pointer-events:none}
-.slot{position:absolute;display:block;width:min(20vw,35vh);height:min(24vw,35vh);min-height:214px;pointer-events:auto;transform-origin:50% 50%;perspective:60rem;outline-offset:6px;border-radius:24px}
-.slot0{left:3.8%;top:39%;rotate:12deg}
-.slot1{left:21%;top:55%;rotate:-8deg;z-index:1}
-.slot2{left:50%;translate:-50%;top:59%;z-index:3}
-.slot3{right:21%;top:55%;rotate:8deg;z-index:1}
-.slot4{right:3.8%;top:39%;rotate:-12deg}
-.slot:is(:hover,:focus-visible){z-index:6}
-.deal,.drift,.projectCard{height:100%}
-.deal,.drift{transform-style:preserve-3d}
-.projectCard,.demo,form,#proc-details{background:rgba(14,13,12,.65);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 #ffffff2e,0 30px 80px -30px #000b}
-.projectCard{isolation:isolate;overflow:hidden;position:relative;padding:min(1.7vw,2.8vh);background:linear-gradient(150deg,#d99b601c,#17141250 60%,#d99b6032),rgba(14,13,12,.82);border-color:#efb87f5e;box-shadow:inset 0 1px 0 #f5debf5e,inset 0 -8px 36px #d99b6025,0 20px 48px -18px #171412cc}
-.projectCard:before{content:'';position:absolute;inset:0;pointer-events:none;background:conic-gradient(from calc(var(--edge,0rad) + 45deg),transparent,#f5debf,transparent 25%);padding:1.5px;border-radius:inherit;mask:linear-gradient(black,black) content-box,linear-gradient(black,black);mask-composite:exclude;opacity:0;transition:opacity .25s}
-.slot:hover .projectCard:before{opacity:1}
-.eye{width:clamp(32px,2.9vw,48px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#f5debf1f;border:1px solid #fff4}
-.projectCard h2{font-size:min(2.08vw,3.35vh);line-height:1.1;font-weight:550;letter-spacing:-.025em;margin-top:min(1.4vw,2.4vh)}
-.projectCard p{font-size:clamp(13px,1.04vw,20px);color:#fffc;margin-top:4px;transition:color .2s}
-.projectCard:hover p{color:white}
-.figure{position:absolute;width:100%;height:52%;left:0;bottom:-3%;color:#efb87f;filter:drop-shadow(0 0 5px #eda05d);opacity:.93;transition:translate .45s}
-.slot:hover .figure{translate:0 -5%}
+ .demo,form,#proc-details{background:rgba(14,13,12,.65);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 #ffffff2e,0 30px 80px -30px #000b}
 .inside{max-width:84rem;width:85%;margin:auto;padding-block:7rem}
-.chapter,#resume,#contact{position:relative;display:grid;align-items:center;min-height:95svh;border-top:1px solid var(--line);background:linear-gradient(90deg,#080808b0,transparent)}
-.chapterBody,.resumeGrid,#contact .inside{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8%}
-.chapter:nth-child(even){background:linear-gradient(-90deg,#080808d6,transparent)}
-.chapter:nth-child(even) figure{grid-area:1/1}
-.chapter:nth-child(even) .inside{grid-template-columns:1.15fr 1fr}
-.story>p,.resumeGrid p,#contact p{color:#fffD;max-width:45ch}
-.story h2,#contact h2{margin:1.5rem 0}
-.projectMeta{display:flex;gap:16px;align-items:center}
-.projectMeta span{font:500 1.5rem var(--font);color:var(--sand);padding-right:16px;border-right:1px solid #fff5}
+#resume,#contact{position:relative;display:grid;align-items:center;min-height:95svh;border-top:1px solid var(--line);background:linear-gradient(90deg,#080808b0,transparent)}
+.resumeGrid,#contact .inside{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8%}
+.resumeGrid p,#contact p{color:#fffD;max-width:45ch}
+#contact h2{margin:1.5rem 0}
 .tools{font-size:.9rem;margin:1.5rem 0 2rem}
 .lineLink{gap:10px;border-bottom:1px solid #fff6;padding-block:6px}.lineLink:hover,.footLinks a:hover{color:var(--sand)}
 figcaption{font-size:.875rem;margin-top:16px;text-align:center;text-shadow:0 1px 8px #171412}
-.slot3 .projectCard h2{font-size:clamp(16px,min(1.75vw,2.9vh),32px);letter-spacing:-.035em}
 #skills{border-top:1px solid var(--line);background:linear-gradient(90deg,#08080830,#080808ba)}
 #skills .inside{display:grid;grid-template-columns:35% 1fr;gap:8%;align-items:center}
 .skillIntro p{margin-top:1rem;color:#fffd}
@@ -105,27 +79,16 @@ footer{background:#080808;padding:4vw var(--pad)}
 .endName{display:flex;justify-content:space-between;font-size:14vw;white-space:nowrap;overflow:hidden;line-height:1.2;font-weight:600}
 .footLinks{margin-top:3rem;gap:2rem;font-size:.94rem}
 .footLinks .dots{margin-right:auto}
-@media(min-width:1024px) and (min-aspect-ratio:17/10){
-.slot{height:34vh;width:31vh}.slot1{left:24%}.slot3{right:24%}.slot0{left:8%}.slot4{right:8%}
-}
+
 @media(max-width:1023px){
-.slot3 .projectCard h2{font-size:clamp(17px,2.3vw,22px)}
 :root{font-size:16px}
-header nav,.cursor{display:none}.hamb{display:grid;align-content:center;justify-content:center;gap:6px;width:44px;height:44px}
+header nav{display:none}.hamb{display:grid;align-content:center;justify-content:center;gap:6px;width:44px;height:44px}
 .hamb i{width:26px;height:2px;background:white}
 .inside{width:90%}.inside h2{font-size:3rem}
 h1{font-size:16vw}
 
-.slot{width:27vw;height:min(30vw,25svh);min-height:180px}
-.slot0,.slot2,.slot4{top:40%}.slot0{left:7%;rotate:-9deg}.slot4{right:7%;rotate:9deg}
-.slot1,.slot3{top:64%;z-index:5}.slot1{left:23%}.slot3{right:23%}
-.projectCard{padding:16px}.projectCard h2{font-size:23px;margin-top:12px}
-.figure{height:45%}
 }
-@media(min-width:768px) and (max-width:1023px){
 
- .slot1,.slot3{top:63%}
-}
 @media(max-width:767px){
 #skills .inside{display:block}
 .skillIntro{position:relative;margin-bottom:2rem}
@@ -134,37 +97,28 @@ h1{font-size:16vw}
 #skills a{flex-wrap:wrap;gap:.5rem;padding-block:1.15rem}
 #skills a>span:first-child{width:100%}
 .skillLink{color:#f5debf}
-.slot3 .projectCard h2{font-size:clamp(16px,5vw,21px)}
 :root{--pad:5.5vw}
 header .pill{font-size:.85rem;padding-inline:1rem;min-height:38px}
 .brand{gap:8px}.brand svg{width:46px}
 .role{font-size:.9rem}
 h1{font-size:min(25vw,15svh)}
-.fan{display:flex;gap:16px;overflow:auto hidden;inset:auto 0 10%;height:44%;pointer-events:auto;align-items:center;padding:0 18vw;scroll-snap-type:x mandatory;scrollbar-width:none}
-.fan .slot{position:relative;inset:auto;translate:none;flex:0 0 min(64vw,34svh);height:85%;scroll-snap-align:center;min-height:0;rotate:-4deg}
-.slot:nth-child(even){rotate:4deg}
-.projectCard{padding:20px}.projectCard h2{font-size:1.5rem;margin-top:1.1rem}
-.figure{height:49%}
-
 
 .inside{width:88%;padding-block:5rem}
-.chapterBody,.resumeGrid,#contact .inside,.chapter:nth-child(even) .inside{grid-template-columns:1fr;gap:2.75rem}
-.chapter:nth-child(even) figure{grid-area:auto}
+.resumeGrid,#contact .inside{grid-template-columns:1fr;gap:2.75rem}
 .inside h2{font-size:2.8rem}
 .resumeTop{align-items:start;flex-direction:column;gap:1.5rem}
 form{padding:1.25rem}
 .footLinks{gap:1.1rem;font-size:.85rem}
-.story,#contact .inside>div{text-shadow:0 1px 12px #171412}
-.chapter,#contact,.chapter:nth-child(even){background:#08080879}
+#contact .inside>div{text-shadow:0 1px 12px #171412}
+#contact{background:#08080879}
 }
-@media(max-height:680px) and (max-width:767px){.projectCard h2{font-size:1.2rem;margin-top:.5rem}.projectCard{padding:16px}.figure{height:42%}}
-@media(max-width:380px){}
+
 @media(pointer:coarse){.cursor{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cursor{display:none}}
 @media print{
 @page{size:A4;margin:16mm}
 :root,body,#resume{background:white!important;color:black!important;font-size:10pt}
-.film,header,footer,main> :not(#resume),.resumeTop,.cursor,.field,.grain,.skip,body:before{display:none!important}
+.film,header,footer,main> :not(#resume),.resumeTop,.field,.grain,.skip,body:before{display:none!important}
 #resume,.printOnly,.resumeGrid{display:block;min-height:0}
 #root{overflow:visible}
 #resume .inside{width:100%;transform:none!important;padding:0}

@@ -38,7 +38,9 @@ Run `npm test` with the dev server running and Google Chrome installed. To check
 
 ## Motion
 
-Silent landscape films crossfade as you scroll. GSAP drives Lenis and the section reveals. React Spring drives interactive controls. Reduced motion follows the OS preference, including changes while the page is open.
+Selected work crossfades between five silent project previews. Aangan and Vishal Gallery open with their original property and showroom footage. Watch preview plays each site's interface recording with native controls. MESA shows its guest menu, SmartWaste uses simulated bin readings, and UDS Trace Analyzer animates actual CLI output from a synthetic CAN trace.
+
+GSAP drives Lenis and the section reveals. React Spring drives interactive controls. Reduced motion follows the OS preference, including changes while the page is open.
 
 The README cover uses animated SVG. Click it to open the portfolio. The diagnostic demo uses a fictional exchange.
 
