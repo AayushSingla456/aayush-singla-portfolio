@@ -26,20 +26,15 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
     await shot('intro'+time)
    }
    await p.mouse.move(220,432)
-   console.log('Idle',await p.evaluate(()=>new Promise(resolve=>{
-     const start=performance.now(),s=new Set()
-     let blink=false
-     function check(){
-      s.add(getComputedStyle(document.querySelector('.drift')).transform)
-      if([...document.querySelectorAll('.lid')].some(e=>new DOMMatrix(getComputedStyle(e).transform).d<.8))blink=true
-      if(performance.now()-start<6000)requestAnimationFrame(check)
-      else resolve([s.size,blink,getComputedStyle(document.querySelector('.pupil')).transform])
-     }check()
-   })))
+   const capture=()=>p.locator('.sculpture').screenshot({style:'.sculpture{background:#050916} .heroFoot,header,.cursor,.grain,.heading{visibility:hidden}'})
+   const frame=await capture()
+   await wait(700)
+   assert(!frame.equals(await capture()),'The WebGL sculpture should animate')
    await p.pdf({path:'.qa/Aayush-Singla.pdf',preferCSSPageSize:true})
  }else await wait(2300)
  await shot('home')
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ assert.equal(await p.locator('#resume button,#resume [download]').count(),0)
  assert.equal(await p.locator('.slot').count(),5)
  assert.equal(await p.locator('#resume article').filter({hasText:'UDS Trace Analyzer'}).count(),1)
  assert.equal(await p.locator('#skills li').count(),6)
@@ -47,7 +42,12 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
  if(width<1024){
    await p.click('header .hamb')
    await p.click('.menu a[href="#work"]')
- }else await p.locator('.slot2').click({force:true})
+ }else {
+   await p.click('.see')
+   await wait(1800)
+   await shot('index')
+   await p.locator('.slot2').click()
+ }
  await wait(1520)
  console.log(width,await p.evaluate(()=>[location.hash,scrollY]))
  assert.equal(new URL(p.url()).hash,width<1024?'#work':'#stage-3')

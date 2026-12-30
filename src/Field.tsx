@@ -47,11 +47,11 @@ const fragmentShader = `
   }
 
   vec3 dye(float heat) {
-    vec3 c = mix(vec3(7,2,3), vec3(58,6,5), smoothstep(.03,.33,heat));
-    c = mix(c, vec3(122,10,8), smoothstep(.29,.54,heat));
-    c = mix(c, vec3(196,20,14), smoothstep(.50,.74,heat));
-    c = mix(c, vec3(255,42,18), smoothstep(.69,.94,heat));
-    return mix(c, vec3(255,122,0), smoothstep(.93,1.36,heat)) / 255.;
+    vec3 c = mix(vec3(4,7,17), vec3(8,16,39), smoothstep(.03,.33,heat));
+    c = mix(c, vec3(14,30,70), smoothstep(.29,.54,heat));
+    c = mix(c, vec3(21,49,122), smoothstep(.50,.74,heat));
+    c = mix(c, vec3(44,90,217), smoothstep(.69,.94,heat));
+    return mix(c, vec3(154,208,255), smoothstep(.93,1.36,heat)) / 255.;
   }
 
   void main() {
@@ -59,7 +59,9 @@ const fragmentShader = `
     vec2 scale = vec2(clamp(uAspect, .6, 2.), 1.);
     vec2 delta = (uv-uBody)*scale;
     uv -= uWake * gaussian(delta, vec2(.29,.22)) * (.38 + delta.y);
-    float t = uTime;
+    float t = uTime*1.65;
+    float phase = uW[2]+2.*uW[3]+3.*uW[4]+4.*uW[5]+5.*uW[6];
+    uv.y+=.13*sin(uv.x*4.+phase*1.6+t*.18)+.17*(uv.x-.5)*cos(phase*2.);
     float x = uv.x;
     float y = uv.y;
     float side = abs(2.*x-1.);
@@ -110,9 +112,10 @@ const fragmentShader = `
     float glow = uLight*light*mask;
     vec3 color = dye(heat + glow*(.23*core + .19*red));
     color.g *= .65 + .35*warmth;
-    vec3 amber = vec3(1.,.70,0.);
-    color += glow * (core*mix(vec3(.55,.28*warmth,.012),amber,uFlash)
-                   + red*mix(vec3(.25,.025,.009),amber,uFlash));
+    vec3 amber = vec3(.45,.73,1.);
+    color += glow * (core*mix(vec3(.1,.22*warmth,.52),amber,uFlash)
+                   + red*mix(vec3(.037,.064,.235),amber,uFlash));
+    color *= mix(.54,1.,uW[0]*smoothstep(.12,.82,uv.x));
     vec2 corner = vUv*2.-1.;
     color *= 1.-.5*pow(.5*dot(corner,corner),2.);
     vec2 rnd = fract(gl_FragCoord.xy*vec2(.75487766,.56984029));

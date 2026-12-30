@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Aayush Singla — Software Developer at KPIT">
 <defs>
-<radialGradient id="bg" cx="82%" cy="80%" r="80%"><stop stop-color="#fc4711"/><stop offset=".28" stop-color="#a41008"/><stop offset=".68" stop-color="#300305"/><stop offset="1" stop-color="#080203"/></radialGradient>
-<linearGradient id="wire" x2="1" y2="1"><stop stop-color="#ff6920"/><stop offset=".4" stop-color="#ffe6b5"/><stop offset=".73" stop-color="#ffae42"/><stop offset="1" stop-color="#fc3714"/></linearGradient>
+<radialGradient id="bg" cx="82%" cy="80%" r="80%"><stop stop-color="#447cff"/><stop offset=".28" stop-color="#16399e"/><stop offset=".68" stop-color="#091637"/><stop offset="1" stop-color="#050916"/></radialGradient>
+<linearGradient id="wire" x2="1" y2="1"><stop stop-color="#548fff"/><stop offset=".4" stop-color="#ecf5ff"/><stop offset=".73" stop-color="#94caff"/><stop offset="1" stop-color="#516dff"/></linearGradient>
 <ellipse id="rib" cx="117" cy="0" rx="63" ry="111" stroke="url(#wire)" stroke-width="1.65" fill="none" transform="rotate(28 117 0)">
 <animateTransform attributeName="transform" type="rotate" values="28 117 0;74 117 0;28 117 0" keySplines=".45 0 .55 1;.45 0 .55 1" calcMode="spline" dur="9s" repeatCount="indefinite"/>
 </ellipse>
@@ -84,5 +84,5 @@
 <text x="62" y="220" font-size="95" letter-spacing="-5" font-weight="700">Aayush Singla</text>
 <text x="68" y="275" font-size="32" fill="#ffddcc">Software Developer at KPIT</text>
 <path d="M68 333H628" stroke="#ffc499" stroke-opacity=".35"/>
-<circle cx="68" cy="333" r="4" fill="#ffb300"><animate attributeName="cx" values="68;628;68" dur="9s" repeatCount="indefinite"/></circle>
+<circle cx="68" cy="333" r="4" fill="#92caff"><animate attributeName="cx" values="68;628;68" dur="9s" repeatCount="indefinite"/></circle>
 </g></svg>

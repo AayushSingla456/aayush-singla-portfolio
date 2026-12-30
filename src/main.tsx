@@ -13,6 +13,8 @@ import Process from './Process'
 import Field from './Field'
 import Demo from './Demos'
 import './style.css'
+import './cinema.css'
+import {cinema} from './motion/cinema'
 
 const media=matchMedia('(prefers-reduced-motion:reduce)')
 const subscribe=(fn:()=>void)=>{media.addEventListener('change',fn);return ()=>media.removeEventListener('change',fn)}
@@ -51,7 +53,7 @@ function Header({open,setOpen,reduced}:{open:boolean;setOpen:(x:boolean)=>void;r
  <Nav menu close={()=>setOpen(false)}/></dialog>,document.body)}</>
 }
 function Work({reduced}:{reduced:boolean}){
- return <div id="work">{projects.map((p,i)=><section id={'stage-'+(i+1)} key={p.title} className="chapter" data-ground={i+2}>
+ return <div className="projects">{projects.map((p,i)=><section id={'stage-'+(i+1)} key={p.title} className="chapter" data-ground={i+2}>
   <div className="chapterBody inside">
    <div className="story">
     <p className="projectMeta"><span>0{i+1}</span> {p.type}</p>
@@ -91,7 +93,13 @@ function Skills(){
 }
 function Resume(){
  return <section data-ground="1" id="resume"><div className="inside">
-  <div className="resumeTop"><h2 data-rise>Résumé</h2><button className="pill" onClick={()=>window.print()}><span>Print / Save PDF</span><Arrow/></button></div>
+  <div className="resumeTop">
+   <div className="bio"><h2 data-rise>Résumé</h2>
+    <p>I’m Aayush, a software developer at KPIT. My work spans customer-facing websites, backend services and automotive tools.</p>
+    <p>In <a href="#stage-3">MESA</a>, I connected diners to the kitchen in real time. In <a href="#stage-4">UDS Trace Analyzer</a>, I turned raw vehicle data into conversations engineers can inspect.</p>
+    <a className="lineLink" href={linkedin}>LinkedIn <Arrow/></a>
+   </div>
+  </div>
   <div className="printOnly"><h1>Aayush Singla</h1><p>Software Developer • <a href={'mailto:'+email}>{email}</a></p><a href={github}>{github}</a> | <a href={linkedin}>LinkedIn</a>
    <h3>Profile</h3><p>Software developer at KPIT with experience building REST APIs, authentication systems and React applications. I work across the stack, from database design and Spring Boot services to interactive websites for businesses.</p>
   </div>
@@ -100,7 +108,7 @@ function Resume(){
    <article><span>Present</span><h4>KPIT</h4><p>Software Developer</p></article>
   </div>
   <div><h3>Education</h3>
-   <article><span>Feb 2026</span><h4>PG-DAC</h4><p>CDAC Bangalore</p></article>
+   <article><span>Feb 2026</span><h4>Post Graduate Diploma in Advanced Computing</h4><p>C-DAC Bangalore · PG-DAC</p></article>
    <article><span>2023</span><h4>B.Tech, Computer Science & Engineering</h4><p>J.C. Bose YMCA University of Science & Technology, Faridabad</p></article>
   </div></div>
   <div className="printOnly"><h3>Technical skills</h3>
@@ -166,6 +174,7 @@ function App(){
  useEffect(()=>{if(open)lenis.current?.stop();else lenis.current?.start()},[open,reduced])
  useGSAP(()=>{
    if(reduced)return
+   cinema()
    const parts=gsap.utils.toArray<HTMLElement>('[data-rise]').map(el=>SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:s=>gsap.from(s.lines,{yPercent:110,duration:.7,ease:'text',stagger:.09,scrollTrigger:{trigger:el,start:'top 85%',once:true}})}))
    gsap.utils.toArray<HTMLElement>('.inside').forEach(el=>{
     const tl=gsap.timeline({scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:.6}})
