@@ -8,7 +8,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/outfit'
 import {gsap,ScrollTrigger,useGSAP,SplitText} from './motion/gsap'
 import {projects,skills,github,email,linkedin} from './content'
-import Hero,{Arrow,Dots} from './Hero'
+import Hero,{Arrow} from './Hero'
 import Process from './Process'
 import Film from './Film'
 import Work from './Work'
@@ -46,7 +46,7 @@ function Header({open,setOpen,reduced}:{open:boolean;setOpen:(x:boolean)=>void;r
  <div className="readProgress" aria-hidden="true"/>
  <a href="#home" aria-label="Aayush Singla home" className="brand"><svg aria-hidden="true" viewBox="0 0 65 36" width="58" fill="currentColor"><path d="M0 35 19 1h10L10 35zm15 0L34 1h10L25 35zm15 0 10-18h10L40 35zm15 0 7-13 7 13z"/></svg></a>
  <Nav/>
- <div className="flex items-center gap-4"><Film reduced={reduced}/><a href="#contact" className="pill"><span>Let’s talk</span><Arrow/></a>
+ <div className="flex items-center gap-4"><Film reduced={reduced}/><a href="#contact" className="pill"><span>Get in touch</span><Arrow/></a>
  <button ref={button} className="hamb" aria-label="Open navigation" aria-expanded={open} onClick={()=>setOpen(true)}><i/><i/></button></div>
  </header>
  {createPortal(<dialog className="menu" aria-label="Navigation" ref={menu} onCancel={()=>setOpen(false)}>
@@ -58,7 +58,7 @@ function Skills(){
  return <section data-ground="3" id="skills" aria-labelledby="skills-title"><div className="inside">
   <div className="skillIntro">
    <h2 data-rise id="skills-title">Skills</h2>
-   <p>Choose a skill to see it in a project.</p>
+   <p>Select a skill to see where I used it</p>
    <svg viewBox="0 0 360 270" aria-hidden="true" className="layers">
     {skills.map((_,i)=>skills.length-1-i).map(i=><g key={i} className={layer===i?'lit':''}>
      <g transform={'translate(180 '+(62+i*28)+') scale(1 .36) rotate(45)'}>
@@ -79,7 +79,7 @@ function Resume(){
  return <section data-ground="1" id="resume"><div className="inside">
   <div className="resumeTop">
    <div className="bio"><h2 data-rise>Résumé</h2>
-    <p>I’m a software developer at KPIT. As a freelancer, I build both sides of a business website, from the pages customers see to the tools your team uses to manage it.</p>
+    <p>I’m a software developer at KPIT. My freelance work connects the pages customers use with the tools staff rely on every day.</p>
     <p><a href="#stage-2">Vishal Gallery</a> lets showroom staff update their own catalogue. With <a href="#stage-3">MESA</a>, diners can send orders straight to the kitchen and follow their progress.</p>
     <a className="lineLink" href={linkedin}>LinkedIn <Arrow/></a>
    </div>
@@ -113,13 +113,14 @@ function Contact({reduced}:{reduced:boolean}){
    setReady(true)
  }
  return <section id="contact" data-ground="4"><div className="inside">
-  <div><h2 data-rise>Let’s talk</h2><p>Have a project in mind? Tell me what you’re building and who it’s for.</p><a className="lineLink" href={'mailto:'+email}>{email}<Arrow/></a></div>
+  <div><h2 data-rise>Let’s talk</h2><p>What should your customers be able to do? Tell me about your project and who will use it.</p><a className="lineLink" href={'mailto:'+email}>{email}<Arrow/></a></div>
   <form onSubmit={send} onChange={()=>setReady(false)} onInvalid={e=>{if(!reduced)gsap.fromTo(e.target,{x:-6},{x:0,repeat:2,yoyo:true,duration:.12,overwrite:true,clearProps:'transform'})}}>
    <label>Your name<input required pattern=".*\S.*" maxLength={90} name="name" autoComplete="name"/></label>
    <label>Email<input type="email" name="email" maxLength={200} required autoComplete="email"/></label>
    <fieldset><legend>Team size</legend><div className="choices"><animated.i style={{transform:chip.x.to(x=>'translateX('+x+'%)')}}/>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===size} onClick={()=>{setSize(i);setReady(false)}}>{o}</button>)}</div></fieldset>
    <label>Project details<textarea name="message" maxLength={1100} required rows={3} onChange={e=>e.target.setCustomValidity(e.target.value.trim()?'':'Describe your project')}/></label>
-   <button className="pill" type="submit"><span>Open email draft</span><Arrow/></button>
+   <p className="handoff" id="handoff">You’ll review and send the draft in your email app.</p>
+   <button className="pill" type="submit" aria-describedby="handoff"><span>Open email draft</span><Arrow/></button>
    <p role="status">{ready?'Send the draft in your email app. If it didn’t open, use the email link here.':''}</p>
   </form>
  </div></section>
@@ -160,11 +161,7 @@ function App(){
    if(reduced)return
    cinema()
    const parts=gsap.utils.toArray<HTMLElement>('[data-rise]').map(el=>SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:s=>gsap.from(s.lines,{yPercent:110,duration:.7,ease:'text',stagger:.09,scrollTrigger:{trigger:el,start:'top 85%',once:true}})}))
-   gsap.utils.toArray<HTMLElement>('.inside').forEach(el=>{
-    const tl=gsap.timeline({scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:.6}})
-    tl.fromTo(el,{y:48},{y:0,duration:.25,ease:'none'}).to(el,{y:-48,duration:.25,ease:'none'},.75)
-   })
-   gsap.from('.endName span',{yPercent:i=>i%2?115:75,stagger:.02,ease:'text',duration:.9,scrollTrigger:{trigger:'footer',start:'top 98%',once:true}})
+
    return ()=>{parts.forEach(s=>s.revert())}
  },{dependencies:[reduced],revertOnUpdate:true})
  return <>
@@ -172,7 +169,7 @@ function App(){
  <Header open={open} setOpen={setOpen} reduced={reduced}/>
  <main><Hero reduced={reduced}/><Work reduced={reduced}/><Process reduced={reduced}/><Skills/><Resume/><Contact reduced={reduced}/></main>
  <footer><div className="endName" aria-label="Aayush Singla">{Array.from('Aayush Singla').map((s,i)=><span key={i} aria-hidden="true">{s===' '?' ':s}</span>)}</div>
- <div className="footLinks"><Dots/><a href={github}>GitHub</a><a href={linkedin}>LinkedIn</a><a href="#home">Back to top ↑</a></div></footer>
+ <div className="footLinks"><a href={github}>GitHub</a><a href={linkedin}>LinkedIn</a><a className="back" href="#home">Back to top <Arrow/></a></div></footer>
  </>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

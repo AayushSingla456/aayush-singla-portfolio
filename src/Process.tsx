@@ -7,31 +7,31 @@ import './process.css'
 
 const stages = [
   {
-    name: 'Preparation', subtitle: 'research, inspiration',
+    name: 'Brief', subtitle: 'Define the goal',
     work: 'I walk through your current site with you and map the steps from a first visit to a booking or enquiry.',
     scope: 'Depends on how much content and customer feedback we have to review.',
     exercise: 'Show me where a visitor gets stuck on your site.',
   },
   {
-    name: 'Incubation', subtitle: 'letting ideas simmer',
+    name: 'Design', subtitle: 'Map the journey',
     work: 'I sketch different routes through the site, then revisit them with your content and technical constraints in mind.',
     scope: 'Varies with the number of user journeys and integrations to explore.',
     exercise: 'Pick one step you’d love to remove from your enquiry form.',
   },
   {
-    name: 'Illumination', subtitle: 'the aha moment',
+    name: 'Prototype', subtitle: 'Try a working version',
     work: 'I turn the most promising idea into a working prototype so you can try the key interaction on your phone.',
     scope: 'Depends on whether the prototype needs live data or sample content.',
     exercise: 'Try the prototype with one hand and flag any awkward taps.',
   },
   {
-    name: 'Evaluation', subtitle: 'reflect & choose',
+    name: 'Testing', subtitle: 'Check each step',
     work: 'We compare the prototype against your original goal. I check keyboard access, mobile performance and technical risks.',
     scope: 'Varies with the number of flows to check and people reviewing them.',
     exercise: 'Ask someone to find your main service without any hints.',
   },
   {
-    name: 'Elaboration', subtitle: 'refine & execute',
+    name: 'Launch', subtitle: 'Go live',
     work: 'I build the agreed pages, connect your tools and check the site across devices. At handoff, I show you how to update it.',
     scope: 'Depends on the page templates, integrations and content to migrate.',
     exercise: 'Send a test enquiry and check which inbox receives it.',
@@ -47,15 +47,15 @@ function diagram(width: number, height: number) {
   let route = `M${point(0, mid)}`
   const rings = [0.1, 0.28, 0.5, 0.72, 0.9].map((at, i) => {
     const x = length * at
-    const rx = length * [0.07, 0.088, 0.11, 0.088, 0.07][i]
-    const ry = mid * [0.46, 0.72, 1.18, 0.72, 0.46][i]
+    const rx = length * [0.078, 0.09, 0.11, 0.09, 0.078][i]
+    const ry = Math.min(mid - 20, mid * [0.53, 0.74, 0.96, 0.74, 0.53][i])
     const start = point(x - rx, mid)
     const end = point(x + rx, mid)
     const arc = (upper: boolean) =>
       `A${point(rx, ry)} 0 0 ${upper !== vertical ? 1 : 0} ${end}`
     const upper = i % 2 === 0
     route += ` L${start} ${arc(upper)}`
-    const size = Math.min(ry, mid - (vertical ? 26 : 44)) * 2
+    const size = 2 * ry
     const depth = 2 * rx + 16
     return {
       x, rx, start, end,
@@ -70,7 +70,7 @@ function diagram(width: number, height: number) {
 }
 
 function useDiagram() {
-  const root = useRef<HTMLElement>(null)
+  const root = useRef<HTMLDivElement>(null)
   const [layout, setLayout] = useState(() => diagram(1440, 900))
   useLayoutEffect(() => {
     const el = root.current!
@@ -134,7 +134,7 @@ export default function Process({ reduced }: { reduced: boolean }) {
       } })
       if (!ready) {
         intro.from('.proc-axis', { clipPath: vertical ? 'inset(0 0 100% 0)' : 'inset(0 100% 0 0)', duration: 1.4, ease: 'none' }, 0)
-          .from('.proc-ghost', { opacity: 0, y: vertical ? 24 : 40, duration: 1, ease: 'power3.out' }, 0)
+
           .from('.proc-comet', { opacity: 0, duration: 0.2 }, 1.4)
       }
       let traveled = 0
@@ -150,29 +150,25 @@ export default function Process({ reduced }: { reduced: boolean }) {
           opacity: 1, duration: 0.3, repeat: 1, yoyo: true, ease: 'sine.inOut',
         }, pass)
           .fromTo(badge.querySelector('i'), { opacity: 0.8, scale: 1 }, {
-            opacity: 0, scale: 3, duration: 0.6, immediateRender: false,
+            opacity: 0, scale: 1.45, duration: 0.42, immediateRender: false,
           }, pass)
         traveled += arcLength
         last = x + rx
         if (ready) return
         const t = i * 0.16
         intro.from(group.querySelectorAll('.proc-arc'), { drawSVG: '0%', duration: 0.9, ease: 'power3.inOut' }, t)
-          .from(badge, { scale: 0, duration: 0.45, ease: 'back.out(1.8)' }, t + 0.35)
+          .from(badge, { scale: 0, duration: 0.45, ease: 'power3.out' }, t + 0.35)
           .from(buttonAt(i).querySelector('.proc-name span'), { yPercent: 110, duration: 0.7, ease: 'expo.out' }, t + 0.15)
           .from(buttonAt(i).querySelector('.proc-sub'), { opacity: 0, duration: 0.4 }, t + 0.4)
         if (i !== 2) intro.from(group.querySelector('.proc-dotted'), { opacity: 0, duration: 0.65 }, t)
         group.querySelectorAll('.proc-port').forEach((port, j) => {
-          intro.from(port, { scale: 0, transformOrigin: 'center', ease: 'back.out(2)', duration: 0.36 },
+          intro.from(port, { scale: 0, transformOrigin: 'center', ease: 'power3.out', duration: 0.36 },
             1.4 * (x + (j ? rx : -rx)) / length)
         })
       })
       if (!ready) ScrollTrigger.create({
         trigger: section, start: 'top 75%', once: true,
         onEnter: () => { arrived.current = true; intro.play() },
-      })
-      gsap.to('.proc-ghost', {
-        x: vertical ? '-3.6vw' : '-6vw', ease: 'none',
-        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
       })
     }, section)
     const observer = new IntersectionObserver(([entry]) => {
@@ -259,9 +255,9 @@ export default function Process({ reduced }: { reduced: boolean }) {
 
   const state = (i: number) => active === null ? '' : active === i ? ' is-lit' : ' is-dim'
   return (
-    <section id="process" data-ground="1" ref={root} aria-labelledby="proc-heading">
-      <h2 id="proc-heading">My process</h2>
-      <div className="proc-ghost" aria-hidden="true">Process</div>
+    <section id="process" data-ground="1" aria-labelledby="proc-heading">
+      <div className="proc-intro"><h2 id="proc-heading">How I work</h2><p>Select a stage to see what we’ll do together</p></div>
+      <div ref={root} className="proc-canvas">
       <svg className="proc-map" aria-hidden="true" width="100%" height="100%" fill="none">
         <defs>
           <linearGradient id="proc-fire" x2={vertical ? '0%' : '100%'} y2={vertical ? '100%' : '0%'}>
@@ -307,20 +303,21 @@ export default function Process({ reduced }: { reduced: boolean }) {
           }}>
           <span className="proc-number" data-flip-id={`proc-${i}`}>{i + 1}<i /></span>
           <span className="proc-name"><span>{s.name}</span></span>
-          <span className="proc-sub">({s.subtitle})</span>
+          <span className="proc-sub">{s.subtitle}</span>
         </button>
       ))}
+      </div>
       {stage && active !== null && createPortal(
         <div ref={dialog} role="dialog" aria-labelledby="proc-title" id="proc-details" key={active}
           data-flip-id={`proc-${active}`} data-lenis-prevent=""
           onPointerEnter={cancelClose} onPointerLeave={leave} onFocus={cancelClose}>
           <button className="proc-close" type="button" aria-label="Close details" onClick={() => close(true)}>×</button>
           <h3 id="proc-title">{stage.name}</h3>
-          <p>({stage.subtitle})</p>
+          <p>{stage.subtitle}</p>
           <dl>
             <dt>What happens</dt><dd>{stage.work}</dd>
-            <dt>Typical length</dt><dd>{stage.scope}</dd>
-            <dt>Try this</dt><dd>{stage.exercise}</dd>
+            <dt>What affects timing</dt><dd>{stage.scope}</dd>
+            <dt>Your part</dt><dd>{stage.exercise}</dd>
           </dl>
           <a href="#contact" onClick={() => close()}>Discuss your project <span aria-hidden="true">↓</span></a>
         </div>, document.body,

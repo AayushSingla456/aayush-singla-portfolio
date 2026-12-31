@@ -56,11 +56,20 @@ for(const [width,height] of [[1440,900],[390,844],[768,1024],[1024,768]]){
  await wait(1520)
  console.log(width,await p.evaluate(()=>[location.hash,scrollY]))
  assert.equal(new URL(p.url()).hash,width<1024?'#work':'#stage-3')
+ if(width<1024){
+   await p.click('#stage-1 .nextFilm')
+   await p.waitForFunction(()=>location.hash==='#stage-2'&&
+     !document.documentElement.classList.contains('lenis-scrolling')&&
+     Math.abs(document.querySelector('#stage-2').getBoundingClientRect().top)<1&&
+     document.querySelector('video.playing')?.dataset.clip==='vishal'&&
+     document.querySelector('video.playing').currentTime>0)
+ }
  if(width===1440||width===390){
  for(let i=1;i<=5;i++){
    await jump('#stage-'+i)
    const scene=p.locator('#stage-'+i)
    const expected=['aangan','vishal','mesa','uds','smartwaste'][i-1]
+   console.log(width,expected,await p.evaluate(()=>[scrollY,document.querySelector('video.playing')?.dataset.clip]))
    await p.waitForFunction(name=>document.querySelector('video.playing')?.dataset.clip===name&&document.querySelector('video.playing').currentTime>0,expected)
    await shot('work'+i)
    await scene.locator('.watchButton').click()

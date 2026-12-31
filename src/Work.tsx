@@ -39,17 +39,22 @@ export default function Work({reduced}:{reduced:boolean}){
    <div className="screen">
     <div className="credits">
      <div className="projectInfo">
-      <p className="reelLabel">Selected work <span/> 0{i+1} / 0{projects.length}</p>
+      <p className="reelLabel"><span>Selected work</span> {p.type}{i===3?' · Sample trace':i===4?' · Sample data':i===0?' · Demo':''}</p>
       <h2>{p.title}</h2>
-      <p className="kind">{p.type}{i===3?' · Sample CLI report':i===4?' · Demo data':''}</p>
+      <p className="kind">{p.caption}</p>
       <div className="projectActions">
-       <button className="pill watchButton" onClick={()=>select({index:i,mode:'watch'})}><svg aria-hidden="true" viewBox="0 0 18 18" width="15" fill="currentColor"><path d="M3 1 16 9 3 17Z"/></svg><span>Watch preview</span></button>
+       <button className="pill watchButton" onClick={()=>select({index:i,mode:'watch'})}><svg aria-hidden="true" viewBox="0 0 18 18" width="16" fill="currentColor"><path d="M3 1 16 9 3 17Z"/></svg><span>Watch preview</span></button>
        <button className="lineLink more" onClick={()=>select({index:i,mode:'details'})}>Details <span aria-hidden="true">+</span></button>
        <a className="lineLink" target="_blank" rel="noreferrer" href={p.url||github+'/'+p.repo}>{p.url?'Visit website':'View code'} <Arrow/></a>
       </div>
      </div>
-     <div className="reelIndex" aria-label="Choose project" role="group">
+     <div className="reelGuide">
+      <a className="nextFilm" href={i+1<projects.length?'#stage-'+(i+2):'#process'}>
+       <span>Next</span> {projects[i+1]?.title??'How I work'} <Arrow down/>
+      </a>
+      <div className="reelIndex" aria-label="Choose project" role="group">
       {projects.map((other,j)=><a key={other.clip} href={'#stage-'+(j+1)} aria-current={i===j?'step':undefined} aria-label={'Show '+other.title}><span>0{j+1}</span></a>)}
+      </div>
      </div>
     </div>
    </div>
