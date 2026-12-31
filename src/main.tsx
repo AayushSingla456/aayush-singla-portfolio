@@ -43,6 +43,7 @@ function Header({open,setOpen,reduced}:{open:boolean;setOpen:(x:boolean)=>void;r
    return ()=>{window.removeEventListener('scroll',sync);window.removeEventListener('resize',sync)}
  },[open,setOpen])
  return <><header>
+ <div className="readProgress" aria-hidden="true"/>
  <a href="#home" aria-label="Aayush Singla home" className="brand"><svg aria-hidden="true" viewBox="0 0 65 36" width="58" fill="currentColor"><path d="M0 35 19 1h10L10 35zm15 0L34 1h10L25 35zm15 0 10-18h10L40 35zm15 0 7-13 7 13z"/></svg></a>
  <Nav/>
  <div className="flex items-center gap-4"><Film reduced={reduced}/><a href="#contact" className="pill"><span>Let’s talk</span><Arrow/></a>

@@ -59,13 +59,20 @@ export default function Film({reduced}:{reduced:boolean}){
   const videos=stage.current!.querySelectorAll('video')
   const video=Array.from(videos).find(v=>v.dataset.clip===clip)!
   let active=true
-  const sync=()=>{
-   videos.forEach(v=>{if(v!==video)v.pause()})
-   if(paused||covered||document.hidden){video.pause();return}
+  let pending=0
+  const start=()=>{
    if(!video.hasAttribute('src'))video.src='/'+file+'.mp4'+(file==='uds'?'#t=1.9':'')
    video.play().then(()=>{if(active)setBlocked(false)}).catch(err=>{
     if(active&&err.name!=='AbortError')setBlocked(true)
    })
+  }
+  const sync=()=>{
+   clearTimeout(pending)
+   videos.forEach(v=>{if(v!==video)v.pause()})
+   if(paused||covered||document.hidden){video.pause();return}
+   // Skip cold decoder starts for chapters crossed during a fast navigation jump.
+   if(clip==='eclipse'||video.readyState>=2)start()
+   else pending=window.setTimeout(start,140)
   }
   sync()
   // Give the next decoder a head start without playing a second film.
@@ -82,7 +89,7 @@ export default function Film({reduced}:{reduced:boolean}){
    }
   },clip==='eclipse'?1800:320)
   document.addEventListener('visibilitychange',sync)
-  return ()=>{active=false;clearTimeout(prepare);document.removeEventListener('visibilitychange',sync)}
+  return ()=>{active=false;clearTimeout(pending);clearTimeout(prepare);document.removeEventListener('visibilitychange',sync)}
  },[clip,file,paused,covered,mobile])
  const stopped=blocked||paused
  const label=stopped?'Play background video':'Pause background video'

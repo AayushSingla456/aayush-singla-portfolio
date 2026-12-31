@@ -1,7 +1,7 @@
 import {gsap} from './gsap'
 
 export function cinema(){
- gsap.to('header',{'--read':1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}})
+ gsap.to('.readProgress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}})
  gsap.utils.toArray<HTMLElement>('.chapter').forEach(chapter=>{
   const copy=chapter.querySelector('.credits')!
   gsap.timeline({scrollTrigger:{trigger:chapter,start:'top 52%',end:'top 15%',scrub:.1}})

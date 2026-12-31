@@ -41,7 +41,7 @@ footer{background:#080808c9}
 }
 .inside h2{font-size:clamp(3rem,6vw,8rem);letter-spacing:-.055em}
 .demo,form{backdrop-filter:none;background:#10100fd9}
-header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--sand);transform-origin:left;transform:scaleX(var(--read,0))}
+.readProgress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--sand);transform-origin:left;transform:scaleX(0);will-change:transform;pointer-events:none}
 #skills li{position:relative}
 #skills li:before{content:'';position:absolute;bottom:0;width:100%;height:1px;background:var(--sand);scale:0 1;transform-origin:left;transition:scale .55s ease}
 #skills li:is(:hover,:focus-within):before{scale:1 1}
