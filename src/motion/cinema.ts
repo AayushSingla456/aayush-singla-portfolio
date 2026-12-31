@@ -1,6 +1,9 @@
 import {gsap} from './gsap'
 
 export function cinema(){
+ const departure=gsap.timeline({scrollTrigger:{trigger:'#home',start:'top top',end:'55% top',scrub:.16}})
+ departure.to('.heading',{opacity:0,yPercent:-14,ease:'power1.in',duration:.84},0)
+   .to('.film video[data-clip=eclipse]',{scale:1.17,transformOrigin:'50% 38%',ease:'power1.inOut',duration:1},0)
  gsap.to('.readProgress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}})
  gsap.utils.toArray<HTMLElement>('.chapter').forEach(chapter=>{
   const copy=chapter.querySelector('.credits')!

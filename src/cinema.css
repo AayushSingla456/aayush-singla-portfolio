@@ -13,7 +13,23 @@ header nav{text-shadow:0 2px 8px black}
 #home h1{font:450 min(10vw,14svh)/1 var(--font);letter-spacing:-.052em;color:var(--white);margin:2.4svh auto 3svh}
 .name{display:inline-block}
 .intro{max-width:48ch;margin:auto;font:400 clamp(16px,1.24vw,24px)/1.55 'Inter Variable',sans-serif;text-wrap:balance;color:var(--white)}
-.explore{margin-top:4svh;min-height:clamp(48px,3.7vw,66px);padding:0 1.65em;font-size:clamp(15px,1.02vw,21px);background:var(--white)}
+.heroActions{display:flex;justify-content:center;align-items:center;gap:clamp(20px,2vw,36px);margin-top:4svh;font-size:clamp(15px,1.02vw,21px)}
+.explore{min-height:clamp(48px,3.7vw,66px);padding:0 1.5em;font-size:inherit;background:var(--white)}
+.openReel{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:500;text-shadow:0 1px 5px #000}
+.openReel span{color:var(--sand);font-size:.9em;font-variant-numeric:tabular-nums}
+.openReel:is(:hover,:focus-visible){color:var(--sand)}
+.reelPlayer{margin:auto;max-width:96vw;max-height:92dvh;background:#090807;color:var(--white);border-radius:12px;overflow:hidden}
+.reelPlayer::backdrop{background:#050403f5}
+.reelPlayer video{display:block;width:auto;height:auto;max-width:96vw;max-height:92dvh}
+@media(prefers-reduced-motion:no-preference){
+ .reelPlayer[open]{animation:open-reel .36s cubic-bezier(.2,.7,.2,1)}
+ @keyframes open-reel{from{opacity:0;transform:scale(.96)}}
+}
+@media(max-width:420px){
+ .heroActions{gap:16px;font-size:14px}
+ .explore{padding:0 14px;gap:8px}
+ .openReel{gap:5px}
+}
 .explore:hover svg{translate:0 3px}
 #process,#resume,#skills,#contact{background:#0c0b0abf}
 #process{background:#0e0d0bea}
@@ -29,7 +45,8 @@ footer{background:#080808c9}
 @media(max-aspect-ratio:4/5){
  #home h1{font-size:min(20vw,11svh);line-height:.95;margin:2svh auto 3svh}
  .name{display:block}
- .heading{margin-top:1svh}
+ .heading{margin-top:clamp(1svh,calc(380px - 46svh),14svh)}
+ .openReel{text-shadow:0 1px 3px #000,0 0 12px #000}
  .film video[data-clip=eclipse]{object-position:center 35%}
 }
 @media(max-height:550px){
