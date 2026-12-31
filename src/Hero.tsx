@@ -13,7 +13,7 @@ export default function Hero({reduced}:{reduced:boolean}){
   <div className="heading">
    <p className="role">Freelance full-stack developer</p>
    <h1><span className="name">Aayush</span> <span className="name surname">Singla</span></h1>
-   <p className="intro">I design and build websites and web apps for businesses, from a furniture showroom’s online catalogue to a restaurant’s live ordering system.</p>
+   <p className="intro">I’m a software developer at KPIT and freelance full-stack builder creating polished websites, web apps and backend systems for businesses.</p>
    <a href="#work" className="explore pill"><span>View projects</span><Arrow down/></a>
   </div>
  </section>
