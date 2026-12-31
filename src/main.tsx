@@ -101,27 +101,34 @@ function Resume(){
  </div></section>
 }
 function Contact({reduced}:{reduced:boolean}){
- const [ready,setReady]=useState(false)
+ const [sendState,setSendState]=useState<'idle'|'sending'|'sent'|'error'>('idle')
  const [size,setSize]=useState(0)
  const options=['1–5','6–20','21–50','51+']
  const chip=useSpring({x:size*100,immediate:reduced,config:{tension:280,friction:32}})
- const send=(e:FormEvent<HTMLFormElement>)=>{
+ const send=async(e:FormEvent<HTMLFormElement>)=>{
    e.preventDefault()
+   setSendState('sending')
+   const form=e.currentTarget
    const data=new FormData(e.currentTarget)
-   const message=String(data.get('message')).trim()+'\n\n'+String(data.get('name')).trim()+'\n'+data.get('email')+'\nTeam size: '+options[size]
-   location.href='mailto:'+email+'?subject=Project%20enquiry&body='+encodeURIComponent(message)
-   setReady(true)
+   try{
+    const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.get('name'),email:data.get('email'),teamSize:options[size],message:data.get('message'),website:data.get('website')})})
+    if(!response.ok)throw new Error('Email delivery failed')
+    form.reset()
+    setSize(0)
+    setSendState('sent')
+   }catch{setSendState('error')}
  }
  return <section id="contact" data-ground="4"><div className="inside">
    <div><h2 data-rise>Let’s talk</h2><p>What should your customers be able to do? Tell me about your project and who will use it.</p><div className="contactLinks"><a className="lineLink" href={'mailto:'+email}>{email}<Arrow/></a><a className="lineLink" href={'tel:'+phoneE164}>{phone}<Arrow/></a><a className="lineLink" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <Arrow/></a></div></div>
-  <form onSubmit={send} onChange={()=>setReady(false)} onInvalid={e=>{if(!reduced)gsap.fromTo(e.target,{x:-6},{x:0,repeat:2,yoyo:true,duration:.12,overwrite:true,clearProps:'transform'})}}>
+   <form onSubmit={send} onChange={()=>setSendState('idle')} onInvalid={e=>{if(!reduced)gsap.fromTo(e.target,{x:-6},{x:0,repeat:2,yoyo:true,duration:.12,overwrite:true,clearProps:'transform'})}}>
    <label>Your name<input required pattern=".*\S.*" maxLength={90} name="name" autoComplete="name"/></label>
    <label>Email<input type="email" name="email" maxLength={200} required autoComplete="email"/></label>
-   <fieldset><legend>Team size</legend><div className="choices"><animated.i style={{transform:chip.x.to(x=>'translateX('+x+'%)')}}/>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===size} onClick={()=>{setSize(i);setReady(false)}}>{o}</button>)}</div></fieldset>
+    <label className="trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
+   <fieldset><legend>Team size</legend><div className="choices"><animated.i style={{transform:chip.x.to(x=>'translateX('+x+'%)')}}/>{options.map((o,i)=><button type="button" key={o} aria-pressed={i===size} onClick={()=>{setSize(i);setSendState('idle')}}>{o}</button>)}</div></fieldset>
    <label>Project details<textarea name="message" maxLength={1100} required rows={3} onChange={e=>e.target.setCustomValidity(e.target.value.trim()?'':'Describe your project')}/></label>
-   <p className="handoff" id="handoff">You’ll review and send the draft in your email app.</p>
-   <button className="pill" type="submit" aria-describedby="handoff"><span>Open email draft</span><Arrow/></button>
-   <p role="status">{ready?'Send the draft in your email app. If it didn’t open, use the email link here.':''}</p>
+   <p className="handoff" id="handoff">{sendState==='sent'?'Thanks, your message is on its way. I’ll reply by email.':sendState==='error'?'The form could not send right now. Please use WhatsApp or the email link.':'Your message will be sent directly to my inbox.'}</p>
+   <button className="pill" type="submit" aria-describedby="handoff" disabled={sendState==='sending'}><span>{sendState==='sending'?'Sending…':'Send enquiry'}</span><Arrow/></button>
+   <p role="status" aria-live="polite">{sendState==='sent'?'Message sent successfully.':sendState==='error'?'Please try again or contact me on WhatsApp.':''}</p>
   </form>
  </div></section>
 }
