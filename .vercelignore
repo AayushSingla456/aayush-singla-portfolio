@@ -1,9 +1,0 @@
-.qa
-.git
-.env*
-node_modules
-dist
-docs
-*.pdf
-README.md
-verify.mjs
