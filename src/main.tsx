@@ -7,7 +7,7 @@ import 'lenis/dist/lenis.css'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/outfit'
 import {gsap,ScrollTrigger,useGSAP,SplitText} from './motion/gsap'
-import {projects,skills,github,email,linkedin} from './content'
+import {projects,skills,github,email,phone,phoneE164,whatsapp,linkedin} from './content'
 import Hero,{Arrow} from './Hero'
 import Process from './Process'
 import Film from './Film'
@@ -113,7 +113,7 @@ function Contact({reduced}:{reduced:boolean}){
    setReady(true)
  }
  return <section id="contact" data-ground="4"><div className="inside">
-  <div><h2 data-rise>Let’s talk</h2><p>What should your customers be able to do? Tell me about your project and who will use it.</p><a className="lineLink" href={'mailto:'+email}>{email}<Arrow/></a></div>
+   <div><h2 data-rise>Let’s talk</h2><p>What should your customers be able to do? Tell me about your project and who will use it.</p><div className="contactLinks"><a className="lineLink" href={'mailto:'+email}>{email}<Arrow/></a><a className="lineLink" href={'tel:'+phoneE164}>{phone}<Arrow/></a><a className="lineLink" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <Arrow/></a></div></div>
   <form onSubmit={send} onChange={()=>setReady(false)} onInvalid={e=>{if(!reduced)gsap.fromTo(e.target,{x:-6},{x:0,repeat:2,yoyo:true,duration:.12,overwrite:true,clearProps:'transform'})}}>
    <label>Your name<input required pattern=".*\S.*" maxLength={90} name="name" autoComplete="name"/></label>
    <label>Email<input type="email" name="email" maxLength={200} required autoComplete="email"/></label>

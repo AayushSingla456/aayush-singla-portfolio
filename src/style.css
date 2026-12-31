@@ -60,6 +60,8 @@ figcaption{font-size:.875rem;margin-top:16px;text-align:center;color:var(--secon
 .printOnly{display:none}
 #contact .inside{grid-template-columns:1fr 1fr}
 #contact .lineLink{margin-top:24px}
+#contact .contactLinks{display:grid;justify-items:start;gap:8px;margin-top:24px}
+#contact .contactLinks .lineLink{margin-top:0}
 #contact .handoff{font-size:14px;line-height:1.5;margin:0 0 16px;color:var(--secondary)}
 form{padding:40px}
 form label,legend{display:block;font-size:.94rem}

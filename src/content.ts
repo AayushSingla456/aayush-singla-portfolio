@@ -1,4 +1,7 @@
 export const email='aayushsingla27@gmail.com'
+export const phone='+91 70157 86709'
+export const phoneE164='+917015786709'
+export const whatsapp='https://wa.me/917015786709'
 export const github='https://github.com/AayushSingla456'
 export const linkedin='https://www.linkedin.com/in/aayush-singla-ab439122a/'
 export const skills=[
