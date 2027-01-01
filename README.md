@@ -13,11 +13,13 @@ I'm Aayush, a software developer at KPIT. I build interactive websites and the t
 | [MESA](https://mesa-six-delta.vercel.app) | Follow a restaurant order from the guest menu to the kitchen queue. |
 | [UDS Trace Analyzer](https://github.com/AayushSingla456/UDS-analyzer/tree/master) | Decode CAN logs, inspect request timing and generate reports using a Rust desktop app or CLI. |
 | [SmartWaste](https://github.com/AayushSingla456/SmartWaste) | Monitor Arduino bin sensors and trigger alerts when fill levels cross a threshold. |
+| [LastUnit](https://lastunit.aayushsingla456.workers.dev/) | Race 500 simulated shoppers for one pair of shoes, interrupt checkout and watch the waitlist recover. [Source and architecture](https://github.com/AayushSingla456/LastUnit) |
 
 ## Skills
 
 - **Interfaces and motion** — TypeScript, JavaScript, React, Next.js, GSAP, WebGL
 - **Services and data** — Java, Spring Boot, Node.js, Express, MySQL, MongoDB, SQLite, Supabase
+- **Inventory automation** — Cloudflare Workers, Durable Objects, event processing and retries
 - **Diagnostics** — Rust, CAN, ISO-TP, UDS, J1939
 - **Testing and tools** — Playwright, Postman, Git
 
