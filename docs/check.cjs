@@ -24,11 +24,16 @@ const assert=require('node:assert/strict')
  await page.waitForFunction('typeof finished!=="undefined" && finished && !frame')
  const cards=page.locator('.card')
  assert.equal(await cards.count(),6)
- assert.equal(await page.locator('.study-link').count(),3)
- for(const id of ['vishal','mesa','lastunit']){
+ const cases=['vishal','aangan','mesa','uds','lastunit']
+ assert.equal(await page.locator('.study-link').count(),cases.length)
+ for(const id of cases){
    const btn=page.locator('.study-link[data-case='+id+']')
    await btn.click()
    await page.waitForSelector('dialog[open]')
+   const name=await btn.locator('..').locator('h3').innerText()
+   assert.ok((await page.locator('dialog .kicker').innerText()).startsWith(name+' ·'))
+   if(id==='uds')assert.match(await page.locator('dialog .btn').first().innerText(),/GitHub/)
+   if(id==='aangan')assert.match(await page.locator('dialog').innerText(),/sample data/)
    assert.equal(await page.locator('dialog h3').count(),5)
    assert.ok(await page.locator('dialog img').evaluate(e=>e.complete&&e.naturalWidth>0))
    assert.ok(await page.locator('dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1))

@@ -422,6 +422,14 @@ const STUDIES={
   outcome:'Visitors can narrow down a collection and contact the Faridabad showroom from their phone. The team can update listings without editing the website code.',
   try:'Open Collections, choose Sofas and check how to ask about availability.',tech:'Next.js · Supabase · Three.js'
  },
+ aangan:{
+  title:'Would this layout work for us?',type:'Aangan · Luxury real estate demo',
+  problem:'A family can fall in love with a home’s photographs and still have a practical question. How do the rooms on the ground floor connect to the spaces upstairs?',
+  build:'I built a collection of four fictional Indian homes. Visitors can filter by location, bedrooms and budget, save a shortlist and explore each residence before requesting a private viewing.',
+  choice:'I gave visitors a slider that separates the two floors while keeping them aligned. They can see how the levels fit together and bring them back into one view. The model illustrates the layout and is not to scale.',
+  outcome:'A visitor can move from a shortlist to a floor comparison and choose a home and time in the viewing form. The listings, prices and availability are sample data.',
+  try:'Choose “Explore residence”, scroll to “Floor study” and slide the floors apart. If you try the viewing form, use sample details only.',tech:'JavaScript · GSAP · Node.js'
+ },
  mesa:{
   title:'One order, two different screens',type:'MESA · Restaurant demo',
   problem:'Diners need a simple way to order at the table. The kitchen needs a queue that staff can read at a glance, even as more orders arrive.',
@@ -429,6 +437,14 @@ const STUDIES={
   choice:'A guest follows their own order. Staff sign in to move tickets through preparation and keep track of tables. The two views share updates through Supabase.',
   outcome:'The demo shows the workflow from browsing a dish to tracking its order. The public menu uses a sample venue. The staff controls require a login.',
   try:'Choose Guest View, browse a category and add a dish to the cart. You can explore without submitting an order.',tech:'Next.js · TypeScript · Supabase Realtime'
+ },
+ uds:{
+  title:'Which request kept the tester waiting?',type:'UDS Trace Analyzer · Automotive diagnostics',
+  problem:'A vehicle test log mixes diagnostic requests, replies and unrelated traffic. One reply can span several lines. To explain a delay, an engineer needs to know which lines belong together and when the control unit responded.',
+  build:'I built a Rust application that reads recorded CAN traffic, joins message fragments and pairs diagnostic requests with their replies. Engineers can inspect a trace on the desktop or generate a report from the command line.',
+  choice:'Both interfaces use the same analysis engine. An engineer investigating a delay by hand can repeat that check in an automated test without maintaining a second set of timing rules.',
+  outcome:'The report flags replies that exceed the control unit’s stated waiting time. Engineers can trace a finding back to the recorded messages and share a JSON report with the team.',
+  try:'Open the GitHub repository and look for “uds-cli analyze” in the README. The examples show how to inspect a trace and export a JSON report.',tech:'Rust · egui · CAN · ISO-TP · UDS'
  },
  lastunit:{
   title:'Who gets the last pair?',type:'LastUnit · Inventory simulation',
@@ -446,9 +462,9 @@ document.addEventListener('click',e=>{
  e.preventDefault()
  const id=trigger.dataset.case,data=STUDIES[id],w=WORK.find(item=>item.id===id)
  $('#study-content').innerHTML='<p class="kicker">'+data.type+'</p><h2 id="study-title">'+data.title+'</h2>'+
-  '<img width="960" height="600" src="'+w.image+'" alt="'+w.name+' website"><p class="fine">Design &amp; development by Aayush Singla · '+data.tech+'</p>'+
+  '<img width="960" height="600" src="'+w.image+'" alt="'+w.name+' preview"><p class="fine">Design &amp; development by Aayush Singla · '+data.tech+'</p>'+
   [['The problem',data.problem],['What I built',data.build],['A decision that mattered',data.choice],['What changed',data.outcome],['Try it yourself',data.try]].map(([label,body])=>'<h3>'+label+'</h3><p>'+body+'</p>').join('')+
-  '<div class="study-actions"><a class="btn" target="_blank" rel="noopener noreferrer" href="'+w.link+'">Open '+w.name+' ↗</a><a class="btn ghost" href="#contact">Discuss a project</a></div>'
+  '<div class="study-actions"><a class="btn" target="_blank" rel="noopener noreferrer" href="'+w.link+'">'+(id==='uds'?'View on GitHub':'Open '+w.name)+' ↗</a><a class="btn ghost" href="#contact">Discuss a project</a></div>'
  study.showModal()
  study.scrollTop=0
 })

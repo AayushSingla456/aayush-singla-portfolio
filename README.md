@@ -4,7 +4,7 @@
 
 I'm Aayush, a software developer at KPIT. I build interactive websites and the tools people use behind the scenes, from a showroom's catalogue editor to a diagnostic reader for automotive engineers.
 
-**[Services guide](./public/assets/aayush-singla-services.pdf)** · Read the Vishal Gallery, MESA and LastUnit case studies under [Work](https://aayush-portfolio-website.netlify.app/#work).
+**[Services guide](./public/assets/aayush-singla-services.pdf)** · Visit [Work](https://aayush-portfolio-website.netlify.app/#work) for five case studies covering Vishal Gallery, Aangan, MESA, LastUnit and UDS Trace Analyzer.
 
 ## Selected work
 
@@ -41,4 +41,4 @@ Open [public/index.html](public/index.html) directly in a browser. The site runs
 
 ### Checking a release
 
-With Node, Chrome and Playwright installed, run `node docs/check.cjs https://aayush-portfolio-website.netlify.app/` from the repository root. It checks the project links, opens all three case studies, tests keyboard focus, validates the form and simulates failed and successful submissions at four viewport widths. The script intercepts submissions so it never sends an enquiry. Verify a real submission separately in the Netlify Forms dashboard, including its spam tab.
+With Node, Chrome and Playwright installed, run `node docs/check.cjs https://aayush-portfolio-website.netlify.app/` from the repository root. It checks the project links, opens all five case studies, tests keyboard focus, validates the form and simulates failed and successful submissions at four viewport widths. The script intercepts submissions so it never sends an enquiry. Verify a real submission separately in the Netlify Forms dashboard, including its spam tab.
