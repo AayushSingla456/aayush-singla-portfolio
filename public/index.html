@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Aayush Singla, software developer at KPIT and freelance full-stack developer. Explore six projects, from furniture catalogues to inventory automation.">
-<title>Aayush Singla — The Ink Portfolio</title>
+<title>Aayush Singla — Websites &amp; tools for small businesses</title>
 <style>
 @font-face{font-display:swap;font-family:Serif;src:url(assets/fonts/serif.ttf)}
 @font-face{font-display:swap;font-family:Serif;src:url(assets/fonts/serif-italic.ttf);font-style:italic}
@@ -71,9 +71,6 @@ section{scroll-margin-top:max(100px,15svh)}
 .kicker{font-size:16px;color:var(--muted);margin-bottom:12px}
 h2.hand{font-size:clamp(48px,5.1vw,76px);letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
 #bio{font-size:clamp(20px,1.6vw,24px);margin:24px 0;line-height:1.55}
-#services{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid var(--rule);padding:16px 0 0;color:var(--secondary);font-size:16px}
-#services li{display:flex;align-items:center;gap:8px}
-#services li:before{content:"";width:10px;border-top:2px solid var(--ink);transform:rotate(-6deg)}
 #skills,#process,#work{margin-top:128px}
 #toolkit{list-style:none;padding:0;margin:48px 0 0;border-top:1px solid var(--rule);translate:none}
 .skill{display:grid;grid-template-columns:30% 1fr 24%;align-items:center;gap:16px;min-height:96px;padding:16px 0;border-bottom:1px solid var(--rule)}
@@ -144,7 +141,6 @@ footer .note{font-size:22px}
  #hint{bottom:7%;left:7%;font-size:20px;width:48%;text-align:left}
  .actions .btn{padding:0 16px;font-size:15px;gap:8px}
  .sheet{width:82%}#about{width:98%;margin-top:112px}
- #services{font-size:15px;gap:8px 16px}
  #skills,#process,#work{margin-top:112px}
  h2.hand{font-size:clamp(40px,11vw,52px)}
  #toolkit{margin-top:32px}
@@ -166,20 +162,78 @@ footer .note{font-size:22px}
  header{gap:4px}header .btn svg{display:none}.actions{gap:8px}.actions .btn{padding:0 12px;font-size:14px}
  .card h3{font-size:26px}
 }
+#services,#faq{margin-top:clamp(112px,10vw,152px)}
+
+.offers,.answers{margin:36px 0 0}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.offers article,.answers>div{border-top:1px solid var(--rule);padding-top:22px}
+.offers article{display:flex;flex-direction:column}
+.offers h3,.answers dt,#study h3{font:400 clamp(26px,2.1vw,32px)/1.14 Serif,serif;color:var(--text)}
+.offers p,.answers dd{margin:12px 0;color:var(--secondary);font-size:17px}
+.offers a,.offer-link,.study-link{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.offers a{margin-top:auto}
+.offer-link{margin-top:28px}
+.answers{padding:0}
+.answers>div{display:grid;grid-template-columns:35% 1fr;gap:32px;padding:24px 0}
+.answers dd{margin:0}
+.card{display:flex;flex-direction:column;min-width:0}
+.card a{display:block}
+.card a:after{position:absolute;inset:0;content:""}
+.card a:focus-visible{outline:none}
+.card:focus-within{outline:2px solid var(--ink);outline-offset:5px}
+.card:before{pointer-events:none;z-index:1}
+.study-link{position:relative;align-self:flex-start;margin:10px 4px -8px}
+dialog{width:min(680px,92%);max-height:88svh;color:var(--text);background:var(--paper);border:none;padding:0;overscroll-behavior:contain;border-radius:10px}
+dialog::backdrop{background:#171512a6}
+body:has(dialog[open]){overflow:hidden}
+.study-top,.study-actions,.send{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.study-top{justify-content:space-between;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--rule);background:var(--paper);padding:8px 6%}
+.study-top button{min-height:44px}
+#study-content{padding:28px 6% 40px}
+#study-title{font:400 clamp(34px,4vw,52px)/1.1 Serif,serif;letter-spacing:-.02em;text-wrap:balance}
+#study img{display:block;width:100%;height:auto;margin:24px 0 12px}
+#study h3{margin:28px 0 8px}
+#study p{color:var(--secondary)}
+.study-actions{margin-top:26px}
+.brief{max-width:750px;margin:0 auto 46px;text-align:left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px}
+.brief label{display:block;font-size:16px;font-weight:500}
+.brief label span,.fine{font-size:15px;font-weight:400;color:var(--secondary)}
+.brief input,.brief select,.brief textarea{display:block;margin:6px 0 0;width:100%;border:none;border-radius:0;border-bottom:1px solid #8e877b;background:transparent;color:var(--text);font:400 17px/1.45 Satoshi,sans-serif;padding:10px 0;min-height:48px}
+.brief textarea{resize:vertical;min-height:110px}
+.brief input::placeholder,.brief textarea::placeholder{color:var(--muted)}
+.wide{grid-column:1/-1}
+.send p{flex:1 1 220px;font-size:16px;color:var(--ink)}
+.send button:disabled{opacity:.6;cursor:wait}
+.social{padding-top:24px;border-top:1px solid var(--rule)}
+.social a{font-size:clamp(18px,1.55vw,22px)}
+#trail,#pen,#drop{pointer-events:none}
+#contact{padding-bottom:60px}
+body:has(.brief:focus-within) #pen{opacity:0}
+.brief input,.brief select,.brief textarea{scroll-margin-top:110px}
+
+@media(min-width:761px) and (max-width:1060px){nav{gap:16px;font-size:15px}.offers{gap:20px}}
+@media(max-width:760px){
+.offers,.answers>div,.brief{grid-template-columns:minmax(0,1fr)}
+.offers{gap:24px}.answers>div{gap:12px}
+.brief{gap:18px;margin-bottom:32px}
+#say{margin-bottom:112px}
+.study-actions a{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:note-in 240ms var(--ease)}@keyframes note-in{from{transform:translateY(12px);opacity:0}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#pen,#hint,#drop{display:none}}
 </style>
 </head>
 <body class="intro">
 <header><a class="brand" href="#hero">Aayush Singla<i>.</i></a>
 <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="bars" d="M2 7H18M2 13H18"/><path class="cross" d="M4 4L16 16M16 4L4 16"/></svg></button>
-<nav id="navigation" aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Let’s talk <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16"/></svg></a></header>
+<nav id="navigation" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#process">Process</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Let’s talk <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16"/></svg></a></header>
 <main>
 <section id="hero" aria-label="Introduction">
 <canvas id="pad" aria-hidden="true"></canvas>
 <div class="hand" id="hello" data-write></div>
 <canvas id="word" role="img" aria-label="portfolio, handwritten"></canvas>
 <h1>I build websites for small businesses</h1>
-<p id="sub">I build the tools behind them too, like a catalogue your staff can edit or a live order screen for a restaurant.</p>
+<p id="sub">I also build the tools your team uses every day, from editable catalogues to live kitchen order screens.</p>
 <div class="actions"><a href="#work" class="btn">View projects <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2V18 M3 11L10 18 17 11"/></svg></a><a href="#contact" class="btn ghost">Get in touch <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16"/></svg></a></div>
 <div class="note" id="hint"></div>
 <button type="button" id="clear" class="note" hidden>Clear drawing</button>
@@ -208,24 +262,54 @@ footer .note{font-size:22px}
 </svg></button>
 </section>
 <div class="sheet">
+<section id="work"><p class="kicker reveal">Selected work</p><h2 class="hand" data-write>Projects you can explore</h2><div id="cards"></div></section>
+<section id="services"><p class="kicker reveal">Services</p><h2 class="hand" data-write>What can I build for you?</h2>
+<div class="offers reveal">
+<article><h3>Business websites</h3><p>Help customers browse your catalogue, compare options and ask about a product from their phone.</p><a href="#work" data-case="vishal">See the showroom project</a></article>
+<article><h3>Ordering &amp; dashboards</h3><p>Connect customer orders to the screen your team uses to track what’s next.</p><a href="#work" data-case="mesa">See the restaurant demo</a></article>
+<article><h3>Workflow automation</h3><p>Give a booking or stock hold a deadline. When it expires, offer the slot to the next person in line.</p><a href="#work" data-case="lastunit">See the reservation demo</a></article>
+</div>
+<a class="offer-link reveal" href="assets/aayush-singla-services.pdf" download>Download my services guide (PDF) ↓</a>
+</section>
 <section id="about">
 <p class="kicker reveal">About me</p><h2 class="hand" data-write></h2>
-<p id="bio" class="reveal"></p><ul id="services" class="reveal"></ul>
+<p id="bio" class="reveal"></p>
 </section>
+<section id="process"><p class="kicker reveal">Process</p><h2 class="hand" data-write>Talk, sketch, build, launch</h2><div id="steps"></div></section>
 <section id="skills" aria-labelledby="skills-title">
 <p class="kicker reveal">Technical skills</p><h2 class="hand" id="skills-title" data-write>What I work with</h2>
 <ul id="toolkit" class="reveal"></ul>
 </section>
-<section id="process"><p class="kicker reveal">Process</p><h2 class="hand" data-write>Talk, sketch, build, launch</h2><div id="steps"></div></section>
-<section id="work"><p class="kicker reveal">Selected work</p><h2 class="hand" data-write>Projects you can explore</h2><div id="cards"></div></section>
+<section id="faq"><p class="kicker reveal">Common questions</p><h2 class="hand" data-write>Before we start</h2>
+<dl class="answers reveal">
+<div><dt>How much will it cost?</dt><dd>Send me the main task, the pages you need and any integrations. I’ll outline the work, cost and exclusions in a written quote before you decide.</dd></div>
+<div><dt>How soon can we launch?</dt><dd>Tell me your target date and what content is ready. We’ll agree on milestones and decide what needs to be in the first release.</dd></div>
+<div><dt>Can I request changes?</dt><dd>Yes. We’ll agree on review rounds up front. You’ll get a preview to try on your phone before launch.</dd></div>
+<div><dt>Who handles updates?</dt><dd>I’ll walk you through the handover. If you need an editor or ongoing maintenance, we can include that in the scope.</dd></div>
+</dl></section>
 <section id="contact"><p class="kicker reveal">Contact</p><h2 class="hand" data-write>Tell me about your project</h2>
 <a id="say" class="btn reveal"></a>
 <svg id="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax"><stop stop-color="#a72219"/><stop offset=".68" stop-color="#8c110d"/><stop offset=".73" stop-color="#600603"/><stop offset=".79" stop-color="#e44734"/><stop offset=".93" stop-color="#a1130c"/><stop offset="1" stop-color="#680d05"/></radialGradient></defs>
 <path fill="url(#wax)" d="M3 48Q-1 27 14 22Q16 8 33 7Q45 0 60 5Q81 4 86 21Q98 29 96 48Q102 64 88 78Q81 94 61 94Q46 102 28 92Q10 86 7 71Q0 62 3 48Z"/><circle cx="50" cy="50" r="31" stroke="#da5a44" stroke-width="1.3" fill="none"/><text x="49" y="62" font-family="Serif" font-style="italic" font-size="36" text-anchor="middle" fill="#600e0b" stroke="#e1654d" stroke-width=".6">AS</text></svg>
+<form class="brief" name="project-enquiry" method="POST" data-netlify="true" netlify-honeypot="website" action="/received.html">
+<input type="hidden" name="form-name" value="project-enquiry">
+<p hidden><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<label>Your name<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*" placeholder="Full name"></label>
+<label>Email<input type="email" name="email" autocomplete="email" required maxlength="180" placeholder="you@company.com"></label>
+<label>Project type<select name="project" required><option value="">Choose a service</option><option>Business website</option><option>Web app or dashboard</option><option>Automation or API</option><option>Something else</option></select></label>
+<label>Budget <span>(optional)</span><input name="budget" maxlength="60" placeholder="Amount and currency"></label>
+<label class="wide">What would you like to build?<textarea name="message" rows="4" minlength="10" maxlength="3000" required placeholder="What do you want customers or staff to be able to do?"></textarea></label>
+<p class="wide fine">I’ll use these details to reply about your project. Please leave out passwords and sensitive information.</p>
+<div class="wide send"><button class="btn" type="submit">Send enquiry ↗</button><p role="status" id="response" aria-live="polite"></p></div>
+</form>
 <div class="social reveal"></div></section>
 </div>
 </main>
-<footer><span>© Aayush Singla · Written in ink, built with Codex</span><a href="#hero" class="note">Back to the top ↑</a></footer>
+<dialog id="study" aria-labelledby="study-title">
+<div class="study-top"><span class="note">Project notes</span><button type="button" autofocus aria-label="Close case study">Close ×</button></div>
+<div id="study-content"></div>
+</dialog>
+<footer><span>© Aayush Singla · Freelance web developer</span><a href="#hero" class="note">Back to the top ↑</a></footer>
 <svg id="trail" aria-hidden="true"></svg><div id="drop"></div>
 <div id="pen" aria-hidden="true">
 <svg viewBox="0 0 44 300">
@@ -250,11 +334,10 @@ footer .note{font-size:22px}
 'use strict'
 const ME={
  name:'Aayush',role:'Freelance full-stack developer',
- aboutHeading:'From showroom to screen',
+ aboutHeading:'The person behind the pen',
  about:'I’m Aayush Singla, a software developer at KPIT and a freelance full-stack developer. For Vishal Gallery in Faridabad, I built a website where shoppers can browse furniture by room. The showroom team can update the catalogue themselves.',
  email:'aayushsingla27@gmail.com',linkedin:'https://www.linkedin.com/in/aayush-singla-ab439122a/',whatsapp:'https://wa.me/917015786709',github:'https://github.com/AayushSingla456'
 }
-const SERVICES=['Business websites','Web apps','Interactive design','Admin dashboards','APIs','Databases','Automotive diagnostics']
 const SKILLS=[
  {name:'Frontend & motion',tools:'React, Next.js, GSAP, WebGL',example:'aangan'},
  {name:'Backend & security',tools:'Node.js, Express, Spring Boot, REST APIs, Spring Security, JWT',example:'smartwaste'},
@@ -270,12 +353,12 @@ const STEPS=[
  {title:'Launch',line:'We test the booking, put the site online and walk through how to update it.',icon:'launch'}
 ]
 const WORK=[
+ {id:'vishal',name:'Vishal Gallery',line:'Explore furniture collections and plan a visit to a Faridabad showroom.',link:'https://vishal-gallery.netlify.app',image:'assets/work/vishal.jpg',demo:false},
  {id:'aangan',name:'Aangan',line:'Compare floor plans and request a viewing using sample listings.',link:'https://aangan-luxury-residences.vercel.app',image:'assets/work/aangan.jpg',demo:true},
- {id:'vishal',name:'Vishal Gallery',line:'Browse furniture by room before visiting the Faridabad showroom.',link:'https://vishal-gallery.netlify.app',image:'assets/work/vishal.jpg',demo:false},
- {id:'mesa',name:'MESA',line:'Place an order at the table and follow its progress in the kitchen.',link:'https://mesa-six-delta.vercel.app',image:'assets/work/mesa.jpg',demo:false},
+ {id:'mesa',name:'MESA',line:'Try a restaurant menu that shares orders with a kitchen dashboard.',link:'https://mesa-six-delta.vercel.app',image:'assets/work/mesa.jpg',demo:true},
+ {id:'lastunit',name:'LastUnit',line:'Race 500 simulated shoppers for one pair of shoes, then test the waitlist.',link:'https://lastunit.aayushsingla456.workers.dev/',image:'assets/work/lastunit.jpg',demo:true},
  {id:'uds',name:'UDS Trace Analyzer',line:'A Rust tool that reads vehicle diagnostic logs and flags slow responses.',link:ME.github+'/UDS-analyzer/tree/master',image:'assets/work/uds.jpg',demo:false},
- {id:'smartwaste',name:'SmartWaste',line:'An academic IoT project that flags bins ready for pickup using sample data.',link:ME.github+'/SmartWaste',image:'assets/work/smartwaste.jpg',demo:false},
- {id:'lastunit',name:'LastUnit',line:'Race 500 simulated shoppers for one pair of shoes and see who gets it when a hold expires.',link:'https://lastunit.aayushsingla456.workers.dev/',image:'assets/work/lastunit.jpg',demo:true}
+ {id:'smartwaste',name:'SmartWaste',line:'An academic IoT project that flags bins ready for pickup using sample data.',link:ME.github+'/SmartWaste',image:'assets/work/smartwaste.jpg',demo:false}
 ]
 const INK=['#1b2560','#2343c4','#b83c21','#1f6f54']
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
@@ -325,16 +408,87 @@ $('#hello').textContent="hi, i'm "+ME.name.toLowerCase()
 $('#hint').textContent=matchMedia('(pointer:coarse)').matches?'Scroll to follow the pen':'Draw on the page or scroll to follow the pen'
 $('#about h2').textContent=ME.aboutHeading
 $('#bio').textContent=ME.about
-$('#services').innerHTML=SERVICES.map(s=>'<li>'+s+'</li>').join('')
 $('#toolkit').innerHTML=SKILLS.map(({name,tools,example})=>{
  const project=WORK.find(w=>w.id===example)
  return '<li class="skill"><h3>'+name+'</h3><p>'+tools+'</p><a class="hand" href="'+project.link+'" target="_blank" rel="noopener noreferrer" aria-label="'+project.name+' — '+name+' example (opens in a new tab)">'+project.name+'<span class="mark" aria-hidden="true"></span></a></li>'
 }).join('')
 $('#steps').innerHTML=STEPS.map((s,i)=>'<article class="step"><span class="num reveal">'+(i+1)+'</span><div class="stepText"><h3 class="hand" data-write>'+s.title+'</h3><p class="reveal">'+s.line+'</p></div><div class="icon" aria-hidden="true"></div></article>').join('')
-$('#cards').innerHTML=WORK.map((w,i)=>'<a class="card reveal" href="'+w.link+'" target="_blank" rel="noopener noreferrer" style="--turn:'+[-1.6,1.2,-.6][i%3]+'deg"><img src="'+w.image+'" alt="" width="960" height="600"><h3 class="hand">'+w.name+arrow+'</h3><p>'+(w.demo?'<small>Demo · </small>':'')+w.line+'</p></a>').join('')
-$('#say').href='mailto:'+ME.email+'?subject='+encodeURIComponent('Hi '+ME.name+' 👋')
-$('#say').innerHTML='Email '+ME.name+arrow
-$('.social').innerHTML='<a href="mailto:'+ME.email+'">'+ME.email+'</a><a href="'+ME.linkedin+'">LinkedIn'+arrow+'</a><a href="'+ME.whatsapp+'">WhatsApp'+arrow+'</a><a href="'+ME.github+'">GitHub'+arrow+'</a>'
+const STUDIES={
+ vishal:{
+  title:'From room ideas to a showroom visit',type:'Vishal Gallery · Furniture retail',
+  problem:'A customer choosing a sofa wants to see what fits their space. The showroom also needs a way to keep the catalogue current as stock changes.',
+  build:'I built a mobile catalogue organised by furniture type, with optional 3D views and a way to ask about a piece. Staff can maintain product details and photos through a separate editor.',
+  choice:'A room illustration can help someone picture a layout even when the exact piece is unavailable. The site identifies those examples and directs stock questions to the showroom.',
+  outcome:'Visitors can narrow down a collection and contact the Faridabad showroom from their phone. The team can update listings without editing the website code.',
+  try:'Open Collections, choose Sofas and check how to ask about availability.',tech:'Next.js · Supabase · Three.js'
+ },
+ mesa:{
+  title:'One order, two different screens',type:'MESA · Restaurant demo',
+  problem:'Diners need a simple way to order at the table. The kitchen needs a queue that staff can read at a glance, even as more orders arrive.',
+  build:'I built a guest menu with a cart and table selection, then a separate staff dashboard with a kitchen queue and a floor view. Both use the same order records.',
+  choice:'A guest follows their own order. Staff sign in to move tickets through preparation and keep track of tables. The two views share updates through Supabase.',
+  outcome:'The demo shows the workflow from browsing a dish to tracking its order. The public menu uses a sample venue. The staff controls require a login.',
+  try:'Choose Guest View, browse a category and add a dish to the cart. You can explore without submitting an order.',tech:'Next.js · TypeScript · Supabase Realtime'
+ },
+ lastunit:{
+  title:'Who gets the last pair?',type:'LastUnit · Inventory simulation',
+  problem:'Two customers can reach checkout for the last item at the same time. If the first shopper leaves, the next person in line should get a fair chance.',
+  build:'I built a single inventory writer, a timed hold and a first-in, first-out waitlist. The server records each confirmation before the inventory worker processes it.',
+  choice:'A confirmation received before the deadline still counts after an outage. At the exact deadline, the next shopper receives a fresh 30-second hold. Replaying a completed command cannot create another sale.',
+  outcome:'In a live test, 500 simulated attempts produced one hold and 499 waiting shoppers. At most 32 internal requests ran concurrently. After expiry, shopper 2 checked out successfully.',
+  try:'Run the race, advance 30 seconds and confirm the new hold. Try the recorded replay if the live allowance is used up.',tech:'TypeScript · Cloudflare Workers · Durable Objects · SQLite'
+ }
+}
+const study=$('#study')
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-case]')
+ if(!trigger)return
+ e.preventDefault()
+ const id=trigger.dataset.case,data=STUDIES[id],w=WORK.find(item=>item.id===id)
+ $('#study-content').innerHTML='<p class="kicker">'+data.type+'</p><h2 id="study-title">'+data.title+'</h2>'+
+  '<img width="960" height="600" src="'+w.image+'" alt="'+w.name+' website"><p class="fine">Design &amp; development by Aayush Singla · '+data.tech+'</p>'+
+  [['The problem',data.problem],['What I built',data.build],['A decision that mattered',data.choice],['What changed',data.outcome],['Try it yourself',data.try]].map(([label,body])=>'<h3>'+label+'</h3><p>'+body+'</p>').join('')+
+  '<div class="study-actions"><a class="btn" target="_blank" rel="noopener noreferrer" href="'+w.link+'">Open '+w.name+' ↗</a><a class="btn ghost" href="#contact">Discuss a project</a></div>'
+ study.showModal()
+ study.scrollTop=0
+})
+study.addEventListener('click',e=>{
+ if(e.target.closest('button,a[href="#contact"]'))study.close()
+})
+const enquiry=$('.brief'), message=enquiry.elements.message, send=enquiry.querySelector('button'),feedback=$('#response')
+if(location.protocol==='file:'){
+ const online=document.createElement('a')
+ online.href='https://aayush-portfolio-website.netlify.app/#contact'
+ online.className='btn'
+ online.textContent='Send on the live site ↗'
+ send.replaceWith(online)
+}
+message.addEventListener('input',()=>message.setCustomValidity(''))
+enquiry.addEventListener('submit',async e=>{
+ e.preventDefault()
+ if(send.disabled)return
+ if(message.value.trim().length<10){
+  message.setCustomValidity('Please describe the project in at least 10 characters.')
+  message.reportValidity()
+  return
+ }
+ const fields=new URLSearchParams(new FormData(enquiry))
+ if(fields.get('website'))return
+ send.disabled=true
+ feedback.textContent='Sending…'
+ try{
+  const result=await fetch(enquiry.action,{method:'POST',body:fields,signal:AbortSignal.timeout(18000)})
+  if(!result.ok || !(await result.text()).includes('data-enquiry-received'))throw Error('Unconfirmed')
+  enquiry.reset()
+  feedback.textContent='Thank you. Your enquiry was received. I’ll reply by email.'
+ }catch{
+  feedback.textContent='I couldn’t confirm delivery. Your details are still here. Please retry or use the email or WhatsApp link.'
+ }finally{send.disabled=false}
+})
+$('#cards').innerHTML=WORK.map((w,i)=>'<article class="card reveal" style="--turn:'+[-1.6,1.2,-.6][i%3]+'deg"><a href="'+w.link+'" target="_blank" rel="noopener noreferrer"><img src="'+w.image+'" decoding="async" alt="" width="960" height="600"><h3 class="hand">'+w.name+arrow+'</h3><p>'+(w.demo?'<small>Demo · </small>':'')+w.line+'</p></a>'+(STUDIES[w.id]?'<button type="button" class="study-link" data-case="'+w.id+'" aria-haspopup="dialog" aria-label="Read the '+w.name+' case study">Read case study</button>':'')+'</article>').join('')
+$('#say').href=ME.whatsapp
+$('#say').innerHTML='WhatsApp me'+arrow
+$('.social').innerHTML='<a href="mailto:'+ME.email+'">'+ME.email+'</a><a href="'+ME.linkedin+'">LinkedIn'+arrow+'</a><a href="'+ME.github+'">GitHub'+arrow+'</a>'
 for(const el of all('[data-write]')){
  const text=el.textContent
  el.setAttribute('aria-label',text)
@@ -543,17 +697,23 @@ function build(){
  const sheet=box($('.sheet')),mobile=compact.matches
  trail.setAttribute('height',document.body.offsetHeight)
  cursor=toPage(curves[3].at(-1))
- heading($('#about h2'),all('#about .reveal'))
- const bio=box($('#bio')),left=Math.max(19,sheet.x*.55)
- fly(pt(bio.x-23,bio.y))
- const skills=heading($('#skills-title'),all('#skills .reveal'))
- const baseline=skills.bottom+6
- stroke('M'+skills.x+' '+baseline+' q'+[(skills.right-skills.x)*.52,-12,skills.right-skills.x,1].join(' '))
- for(const link of all('.skill a')){
-  const mark=box(link.querySelector('.mark')),x=mark.cx,y=mark.cy
-  stroke('M'+(x-12)+' '+(y+9)+' q14 -3 21 -20 l-13 4 13 -4 2 14',false,{link})
+ const left=Math.max(19,sheet.x*.55)
+ const work=heading($('#work h2'),[$('#work .kicker')])
+ const y=work.bottom+10
+ stroke('M'+work.x+' '+y+' Q'+[(work.x+work.right)/2,y-12,work.right+9,y+2].join(' '))
+ for(const card of all('.card')){
+  const rect=box(card),x=rect.right-42,z=rect.y-21
+  stroke('M'+x+' '+z+'q8 4 12 12q9 -20 30 -35',false,{card})
  }
- fly(pt(cursor.x,box($('#toolkit')).bottom+5))
+ const cards=box($('#cards')),right=innerWidth-left
+ fly(pt(right,cursor.y+38))
+ const gap=cards.bottom+52
+ stroke('M'+xy(cursor)+' C'+[right+6,cursor.y+96,right-26,gap-100,right-6,gap-32].join(' '),true)
+ stroke('M'+xy(cursor)+' C'+[right+14,gap+36,innerWidth*.7,gap+10,innerWidth*.52,gap].join(' ')+' C'+[innerWidth*.34,gap-15,left,gap-32,left,gap+43].join(' '),true)
+ heading($('#services h2'),all('#services .reveal'))
+ fly(pt(left,box($('#services')).bottom+12))
+ heading($('#about h2'),all('#about .reveal'))
+ fly(pt(left,box($('#bio')).bottom+6))
  heading($('#process h2'),[$('#process .kicker')])
  all('.step').forEach((el,i)=>{
   const n=box(el.querySelector('.num')),ic=box(el.querySelector('.icon'))
@@ -575,19 +735,18 @@ function build(){
    stroke(transformed)
   }
  })
- const work=heading($('#work h2'),[$('#work .kicker')])
- const y=work.bottom+10
- stroke('M'+work.x+' '+y+' Q'+[(work.x+work.right)/2,y-12,work.right+9,y+2].join(' '))
- for(const card of all('.card')){
-  const rect=box(card),x=rect.right-42,z=rect.y-21
-  stroke('M'+x+' '+z+'q8 4 12 12q9 -20 30 -35',false,{card})
+ fly(pt(left,box($('#steps')).bottom+10))
+ const skills=heading($('#skills-title'),all('#skills .reveal'))
+ const baseline=skills.bottom+6
+ stroke('M'+skills.x+' '+baseline+' q'+[(skills.right-skills.x)*.52,-12,skills.right-skills.x,1].join(' '))
+ for(const link of all('.skill a')){
+  const mark=box(link.querySelector('.mark')),x=mark.cx,y=mark.cy
+  stroke('M'+(x-12)+' '+(y+9)+' q14 -3 21 -20 l-13 4 13 -4 2 14',false,{link})
  }
- const cards=box($('#cards')),right=innerWidth-left
- fly(pt(right,cursor.y+38))
+ fly(pt(cursor.x,box($('#toolkit')).bottom+5))
+ heading($('#faq h2'),all('#faq .reveal'))
+ fly(pt(left,box($('#faq')).bottom+12))
  const contact=box($('#contact')),h=box($('#contact h2'))
- const gap=cards.bottom+52
- stroke('M'+xy(cursor)+' C'+[right+6,cursor.y+96,right-26,gap-100,right-6,gap-32].join(' '),true)
- stroke('M'+xy(cursor)+' C'+[right+14,gap+36,innerWidth*.7,gap+10,innerWidth*.52,gap].join(' ')+' C'+[innerWidth*.34,gap-15,left,gap-32,left,gap+43].join(' '),true)
  heading($('#contact h2'),[$('#contact .kicker')])
  const b=box($('#say')),heartX=Math.min(innerWidth-22,b.right+(mobile?43:66)),heartY=b.cy+3
  const stamp=$('#seal')
@@ -600,6 +759,10 @@ function build(){
  stroke('M'+(dest.x-18)+' '+(dest.y-5)+'L'+xy(dest)+'l-1 -19')
  stroke(loop(b.cx,b.cy,b.w/2+16,b.h/2+15,.68),false,{extras:all('#contact .reveal')})
  stroke('M'+heartX+' '+(heartY+13)+'c-38 -24 -7 -39 0 -19c9 -22 35 -1 0 19Z',false,{stamp})
+ // Follow the margin, clear of the enquiry fields.
+ const formBox=box(enquiry),last=box($('.send .btn')),margin=Math.max(12,formBox.x-(mobile?18:32))
+ fly(pt(margin,formBox.y))
+ stroke('M'+xy(cursor)+' Q'+[margin-5,(formBox.y+last.cy)/2,margin,last.cy-26].join(' ')+'q0 24 12 24',true)
  // Make room for dense groups of short strokes without changing their order.
  let limit=virtual
  for(let i=pieces.length-1;i>=0;i--){
@@ -799,9 +962,11 @@ function scrollUpdate(){
  if(dip){dip=0;$('#drop').style.opacity=0}
  if(base)wake()
 }
-let resizeTimer
+let resizeTimer, viewportWidth=innerWidth, viewportHeight=innerHeight
 window.addEventListener('scroll',scrollUpdate,{passive:true})
 window.addEventListener('resize',()=>{
+ if(compact.matches&&innerWidth===viewportWidth&&Math.abs(innerHeight-viewportHeight)<160)return
+ viewportWidth=innerWidth;viewportHeight=innerHeight
  clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{hover=null;layout()},150)
 })
 motion.addEventListener('change',layout)

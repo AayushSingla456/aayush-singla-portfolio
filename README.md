@@ -4,6 +4,8 @@
 
 I'm Aayush, a software developer at KPIT. I build interactive websites and the tools people use behind the scenes, from a showroom's catalogue editor to a diagnostic reader for automotive engineers.
 
+**[Services guide](./public/assets/aayush-singla-services.pdf)** · Read the Vishal Gallery, MESA and LastUnit case studies under [Work](https://aayush-portfolio-website.netlify.app/#work).
+
 ## Selected work
 
 | Project | What you can do |
@@ -33,5 +35,10 @@ Open [public/index.html](public/index.html) directly in a browser. The site runs
 
 - Edit the profile, services, skills, process and projects in the script in that file.
 - Store project screenshots in [public/assets/work](public/assets/work) and fonts in [public/assets/fonts](public/assets/fonts).
-- The email link opens the visitor’s email app. WhatsApp, GitHub and LinkedIn are also available.
+- The project enquiry form posts to Netlify Forms with a honeypot and a dedicated confirmation page. The live site sends notification emails to Aayush. For a new site, enable form detection and configure notifications in Netlify. Local file previews do not accept enquiries.
+- WhatsApp and direct email work independently of the form. Generate the services PDF by printing [docs/services.html](docs/services.html) at A4 size with background graphics enabled.
 - Publish only the public directory to Netlify. The production branch is main when configuring a Git connection.
+
+### Checking a release
+
+With Node, Chrome and Playwright installed, run `node docs/check.cjs https://aayush-portfolio-website.netlify.app/` from the repository root. It checks the project links, opens all three case studies, tests keyboard focus, validates the form and simulates failed and successful submissions at four viewport widths. The script intercepts submissions so it never sends an enquiry. Verify a real submission separately in the Netlify Forms dashboard, including its spam tab.
